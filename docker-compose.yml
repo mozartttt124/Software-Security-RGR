@@ -1,0 +1,65 @@
+# Ізольований стенд РГР «Аудит захищеності NodeGoat» (варіант 5).
+#
+# УВАГА: служба web — НАВМИСНО ВРАЗЛИВИЙ застосунок (OWASP NodeGoat).
+#  * web, mongo, internal-api підключені лише до мережі backend з internal: true —
+#    у цих контейнерів НЕМАЄ маршруту до зовнішньої мережі;
+#  * назовні (тільки на петльовий інтерфейс 127.0.0.1) публікується порт
+#    проксі edge, який пересилає TCP-з'єднання до web:4000;
+#  * не змінюйте 127.0.0.1 на 0.0.0.0 і не розгортайте стенд на віддалених вузлах
+#    (ст. 361–363-1 КК України).
+#
+#   docker compose up -d --build          # стенд: http://127.0.0.1:4000
+#   docker compose --profile tests run --rm tests   # регресійні тести безпеки
+#   docker compose down -v                # зупинення й очищення
+
+name: rgr-nodegoat
+
+services:
+  mongo:
+    image: mongo:4.4
+    networks: [backend]
+    restart: "no"
+
+  web:
+    build: ./app
+    environment:
+      NODE_ENV: ""
+      MONGODB_URI: mongodb://mongo:27017/nodegoat
+    # Чекаємо на MongoDB, заповнюємо БД синтетичними даними, запускаємо застосунок.
+    command: sh -c "until nc -z -w 2 mongo 27017; do sleep 2; done; node artifacts/db-reset.js && npm start"
+    depends_on: [mongo]
+    networks: [backend]
+    restart: "no"
+
+  # Імітація внутрішньої служби компанії (ціль для перевірки SSRF).
+  # Доступна лише з мережі backend; з хоста недоступна.
+  internal-api:
+    build: ./internal-svc
+    networks: [backend]
+    restart: "no"
+
+  # Єдина точка входу з хоста. Публікується тільки на 127.0.0.1.
+  edge:
+    image: alpine/socat:1.8.0.0
+    command: tcp-listen:4000,fork,reuseaddr tcp-connect:web:4000
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on: [web]
+    networks: [backend, edge]
+    restart: "no"
+
+  # Регресійні тести безпеки (запуск на вимогу).
+  tests:
+    build: ./tests
+    profiles: ["tests"]
+    environment:
+      TARGET_URL: http://web:4000
+      MONGODB_URI: mongodb://mongo:27017/nodegoat
+      INTERNAL_URL: http://internal-api:8081/
+    depends_on: [web]
+    networks: [backend]
+
+networks:
+  backend:
+    internal: true   # без маршруту назовні
+  edge: {}
