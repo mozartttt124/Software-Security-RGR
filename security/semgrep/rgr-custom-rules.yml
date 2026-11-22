@@ -1,0 +1,108 @@
+# Власні правила Semgrep для аудиту NodeGoat (РГР, варіант 5).
+# Кожне правило описує небезпечний шаблон, характерний саме для цього застосунку
+# (Express + MongoDB + swig), і має спрацьовувати на реальному коді базової лінії.
+rules:
+  - id: rgr-eval-of-request-input
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Вхідні дані HTTP-запиту передаються в eval()/Function() — виконання довільного
+      коду на сервері (CWE-95, OWASP A03:2021). Використайте parseInt/Number із валідацією.
+    metadata: {cwe: "CWE-95", owasp: "A03:2021"}
+    patterns:
+      - pattern-either:
+          - pattern: eval($REQ.body.$F)
+          - pattern: eval($REQ.query.$F)
+          - pattern: eval($REQ.params.$F)
+          - pattern: new Function(..., $REQ.body.$F, ...)
+
+  - id: rgr-mongo-where-template
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Оператор $where будується конкатенацією/шаблонним рядком — NoSQL-ін'єкція
+      серверного JavaScript (CWE-943, OWASP A03:2021). Використайте оператори $gt/$eq.
+    metadata: {cwe: "CWE-943", owasp: "A03:2021"}
+    pattern-either:
+      - pattern: "{$where: `...`}"
+      - pattern: "{$where: $A + $B}"
+
+  - id: rgr-open-redirect-query
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      Перенаправлення на адресу з параметра запиту без перевірки за списком дозволених
+      (CWE-601, OWASP A01:2021).
+    metadata: {cwe: "CWE-601", owasp: "A01:2021"}
+    pattern-either:
+      - pattern: $RES.redirect($REQ.query.$P)
+      - pattern: $RES.redirect($REQ.body.$P)
+
+  - id: rgr-ssrf-user-url
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Вихідний HTTP-запит сервера на адресу, сформовану з параметрів запиту
+      (CWE-918, OWASP A10:2021). Адресу треба брати з конфігурації, а параметр — валідувати.
+    metadata: {cwe: "CWE-918", owasp: "A10:2021"}
+    patterns:
+      - pattern-either:
+          - pattern: |
+              const $URL = $REQ.query.$A + $REQ.query.$B;
+              ...
+              needle.get($URL, ...);
+          - pattern: needle.get($REQ.query.$A, ...)
+          - pattern: needle.get($REQ.query.$A + $X, ...)
+
+  - id: rgr-swig-autoescape-off
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Автоекранування шаблонізатора swig вимкнено — будь-яке виведення {{ }} стає
+      джерелом XSS (CWE-79, OWASP A03:2021).
+    metadata: {cwe: "CWE-79", owasp: "A03:2021"}
+    pattern: "swig.setDefaults({..., autoescape: false, ...})"
+
+  - id: rgr-hardcoded-session-secret
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      Секрет сесії або криптоключ зашито в код конфігурації (CWE-798, OWASP A07:2021).
+      Передавайте його через змінну середовища.
+    metadata: {cwe: "CWE-798", owasp: "A07:2021"}
+    pattern-either:
+      - pattern: "{..., cookieSecret: \"$S\", ...}"
+      - pattern: "{..., cryptoKey: \"$S\", ...}"
+
+  - id: rgr-login-without-session-regenerate
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      Після успішної автентифікації ідентифікатор сесії не оновлюється
+      (req.session.regenerate) — фіксація сесії (CWE-384, OWASP A07:2021).
+    metadata: {cwe: "CWE-384", owasp: "A07:2021"}
+    patterns:
+      - pattern: |
+          $UDAO.validateLogin(...,(..., $USER) => {
+            ...
+            req.session.userId = $USER._id;
+            ...
+          });
+      - pattern-not: |
+          $UDAO.validateLogin(...,(..., $USER) => {
+            ...
+            req.session.regenerate(...);
+            ...
+          });
+
+  - id: rgr-plaintext-password-compare
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Пароль порівнюється як рядок із значенням із БД — паролі зберігаються у відкритому
+      вигляді (CWE-256, OWASP A02:2021). Зберігайте bcrypt/Argon2id-геш.
+    metadata: {cwe: "CWE-256", owasp: "A02:2021"}
+    pattern: |
+      const $CMP = ($A, $B) => {
+        return $A === $B;
+      };

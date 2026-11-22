@@ -1,0 +1,14 @@
+# Конфігурація gitleaks для РГР: стандартний набір правил + виключення
+# службових каталогів (залежності, кеш інструментів, згенеровані звіти).
+title = "rgr-nodegoat gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "службові каталоги"
+paths = [
+  '''(^|/)node_modules/''',
+  '''^\.tools/''',
+  '''^reports/''',
+]

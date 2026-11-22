@@ -1,0 +1,31 @@
+%% DFD NodeGoat (РГР, варіант 5) у нотації Mermaid — та сама діаграма, що й dfd.dot.
+flowchart TB
+  subgraph INET[Зона «Інтернет» (недовірена)]
+    E1([E1 Працівник]):::ext
+    E2([E2 Адміністратор]):::ext
+    E3([E3 Зовнішні сервіси]):::ext
+  end
+  subgraph TB1[Межа довіри TB1: контейнер web]
+    P1[P1 Express: маршрути, сесії, swig]
+    P2[P2 Прикладна логіка і DAO]
+    P3[P3 Модуль research]
+    D2[(D2 Сесії MemoryStore)]
+    D3[(D3 Журнал stdout)]
+  end
+  subgraph TB2[Межа довіри TB2: мережа backend, internal]
+    D1[(D1 MongoDB 4.4)]
+    E4([E4 internal-api]):::ext
+  end
+  E1 -->|F1 HTTP: вхід, форми| P1
+  P1 -->|F2 HTML, Set-Cookie, redirect| E1
+  E2 -->|F3 HTTP /benefits| P1
+  P1 <-->|F4 сесія| D2
+  P1 -->|виклики обробників| P2
+  P2 -->|F5 find, update, $where| D1
+  D1 -->|F6 документи| P2
+  P1 -->|url, symbol| P3
+  P3 -->|F7 HTTP GET| E3
+  E3 -->|F8 тіло відповіді| P3
+  P1 -->|F9 console.log| D3
+  P3 -.->|F10 SSRF| E4
+  classDef ext fill:#eee,stroke:#333;

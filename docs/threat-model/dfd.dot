@@ -1,0 +1,38 @@
+// DFD NodeGoat (РГР, варіант 5). Рендер: dot -Tpng -Gdpi=200 dfd.dot -o dfd.png
+digraph DFD {
+  rankdir=TB; newrank=true; splines=true; nodesep=0.6; ranksep=0.75;
+  fontname="DejaVu Sans"; node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9];
+
+  subgraph cluster_inet { label="Зона «Інтернет» (недовірена)"; labeljust="l"; style="dashed"; color="#888888"; fontcolor="#555555";
+    E1 [label="E1\nПрацівник\n(браузер)", shape=box, style="filled", fillcolor="#eeeeee"];
+    E2 [label="E2\nАдміністратор\n(браузер)", shape=box, style="filled", fillcolor="#eeeeee"];
+    E3 [label="E3\nЗовнішні сервіси\n(котирування,\nнавчальні ресурси)", shape=box, style="filled", fillcolor="#eeeeee"];
+  }
+  subgraph cluster_app { label="Межа довіри TB1: контейнер застосунку web (Node.js)"; labeljust="l"; style="bold,dashed"; color="#c0392b"; fontcolor="#c0392b";
+    P1 [label="P1\nExpress:\nмаршрути, сесії,\nшаблони swig", shape=ellipse, style="filled", fillcolor="#dbe9f6"];
+    P2 [label="P2\nПрикладна логіка\nі DAO", shape=ellipse, style="filled", fillcolor="#dbe9f6"];
+    P3 [label="P3\nМодуль research\n(needle)", shape=ellipse, style="filled", fillcolor="#dbe9f6"];
+    D2 [label="D2  Сесії (MemoryStore)", shape=cylinder, style="filled", fillcolor="#fdf2d0"];
+    D3 [label="D3  Журнал (stdout)", shape=cylinder, style="filled", fillcolor="#fdf2d0"];
+  }
+  subgraph cluster_data { label="Межа довіри TB2: внутрішня мережа backend (internal: true)"; labeljust="l"; style="bold,dashed"; color="#1f618d"; fontcolor="#1f618d";
+    D1 [label="D1  MongoDB 4.4\nusers, allocations,\ncontributions, memos", shape=cylinder, style="filled", fillcolor="#fdf2d0"];
+    E4 [label="E4\nВнутрішня служба\ninternal-api", shape=box, style="filled", fillcolor="#eeeeee"];
+  }
+
+  E1 -> P1 [label="F1 HTTP: вхід, форми"];
+  P1 -> E1 [label="F2 HTML, Set-Cookie,\nredirect"];
+  E2 -> P1 [label="F3 HTTP (/benefits)"];
+  P1 -> D2 [label="F4 сесія", dir=both];
+  P1 -> P2 [label="виклики обробників"];
+  P2 -> D1 [label="F5 запити\n(find, update, $where)"];
+  D1 -> P2 [label="F6 документи"];
+  P1 -> P3 [label="url, symbol"];
+  {rank=same; E1; E2; E3;}
+  {rank=same; P1; P3;}
+  {rank=same; D1; E4;}
+  P3 -> E3 [label="F7 HTTP GET"];
+  E3 -> P3 [label="F8 тіло відповіді"];
+  P1 -> D3 [label="F9 console.log"];
+  P3 -> E4 [label="F10 небажаний\nвнутрішній запит (SSRF)", style=dashed, color="#c0392b", fontcolor="#c0392b"];
+}

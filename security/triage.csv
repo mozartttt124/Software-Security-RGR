@@ -1,0 +1,95 @@
+key,verdict,link,rationale
+semgrep|rgr-eval-of-request-input|app/app/routes/contributions.js,TP,V-01,req.body.* без перетворення потрапляє в eval(); підтверджено виконанням коду (розд. 3)
+semgrep|eval-detected|app/app/routes/contributions.js,TP,V-01,той самий виклик eval() з даними запиту
+semgrep|code-string-concat|app/app/routes/contributions.js,TP,V-01,той самий потік req.body → eval()
+njsscan|eval_nodejs|app/app/routes/contributions.js,TP,V-01,той самий потік req.body → eval()
+semgrep|rgr-mongo-where-template|app/app/data/allocations-dao.js,TP,V-02,threshold із запиту вбудовується в рядок $where; підтверджено
+semgrep|rgr-ssrf-user-url|app/app/routes/research.js,TP,V-07,url+symbol із запиту передаються в needle.get; підтверджено запитом до internal-api
+njsscan|node_ssrf|app/app/routes/research.js,TP,V-07,той самий потік
+semgrep|rgr-swig-autoescape-off|app/server.js,TP,V-05,автоекранування вимкнено глобально; підтверджено збереженим XSS
+semgrep|rgr-plaintext-password-compare|app/app/data/user-dao.js,TP,V-09,порівняння рядків означає зберігання паролів відкритим текстом; підтверджено вмістом колекції users
+semgrep|rgr-login-without-session-regenerate|app/app/routes/session.js,TP,V-08,після входу id сесії не оновлюється; підтверджено
+semgrep|rgr-open-redirect-query|app/app/routes/index.js,TP,V-10,res.redirect(req.query.url) без перевірки; підтверджено
+semgrep|express-open-redirect|app/app/routes/index.js,TP,V-10,той самий виклик
+njsscan|express_open_redirect|app/app/routes/index.js,TP,V-10,той самий виклик
+semgrep|express-cookie-session-no-httponly|app/server.js,TP,V-08,cookie connect.sid без HttpOnly — читається зі сценарію (крадіжка через XSS)
+njsscan|cookie_session_no_samesite|app/server.js,TP,V-08,"немає SameSite — cookie надсилається в міжсайтових POST (CSRF, T-12)"
+semgrep|express-cookie-session-default-name|app/server.js,TP,V-08,"стандартна назва connect.sid розкриває технологію; низький ризик, виправлено разом із V-08"
+njsscan|cookie_session_default|app/server.js,TP,V-08,"те саме, що express-cookie-session-default-name"
+semgrep|express-cookie-session-no-expires|app/server.js,TP,T-16*,"сесія без maxAge живе до закриття браузера; низький ризик, виправлено разом із V-08 (maxAge 30 хв)"
+njsscan|cookie_session_no_maxage|app/server.js,TP,T-16*,те саме
+semgrep|express-cookie-session-no-secure|app/server.js,TP,T-13,"немає Secure; на стенді HTTP-only за задумом, ризик передано TLS-термінації (план, розд. 5)"
+njsscan|cookie_session_no_secure|app/server.js,TP,T-13,те саме
+semgrep|express-cookie-session-no-domain|app/server.js,FP,,без domain cookie прив'язується лише до поточного хоста — це безпечніше за явний domain
+njsscan|cookie_session_no_domain|app/server.js,FP,,те саме
+semgrep|express-cookie-session-no-path|app/server.js,FP,,path за замовчуванням «/» відповідає застосунку з одного кореня; ризику немає
+njsscan|cookie_session_no_path|app/server.js,FP,,те саме
+semgrep|express-check-csurf-middleware-usage|app/server.js,TP,T-12,"CSRF-захисту немає; зменшено SameSite=Lax, токени — у плані (розд. 5)"
+semgrep|detect-redos|app/app/routes/profile.js,TP,V-11,"/([0-9]+)+\#/ — вкладені квантифікатори; 25 цифр + «x» = 250 мс, 30 цифр — секунди; підтверджено"
+semgrep|rgr-hardcoded-session-secret|app/config/env/all.js,TP,T-20,cookieSecret і cryptoKey у коді; винесено в змінні середовища
+njsscan|regex_dos|app/app/routes/session.js,FP,,"/^.{1,20}$/ (USER_RE) — без вкладених квантифікаторів, лінійний; перевірено на 20 000 символів (0 мс)"
+njsscan|node_password|app/app/routes/session.js,FP,,"спрацьовує на тексти повідомлень «Invalid password» та ім'я змінної, а не на зашитий пароль"
+njsscan|node_username|app/app/routes/session.js,FP,,"спрацьовує на ключі об'єктів userName, а не на зашиті облікові дані"
+njsscan|node_timing_attack|app/app/routes/session.js,FP,,"password !== verify порівнює два поля форми того самого запиту, секрету не задіяно"
+njsscan|node_insecure_random_generator|app/app/data/user-dao.js,FP,,"Math.random() генерує демонстраційну дату виплат, не секрет і не токен"
+njsscan|node_insecure_random_generator|app/app/routes/session.js,FP,,"Math.random() генерує демонстраційний розподіл активів, не секрет"
+njsscan|express_lfr_warning|app/app/routes/tutorial.js,FP,,"ім'я шаблону береться з фіксованого масиву pages, а не з запиту"
+semgrep|useless-assignment|app/app/routes/benefits.js,FP,,"зауваження якості коду, не дефект безпеки"
+semgrep|useless-assignment|app/artifacts/db-reset.js,FP,,зауваження якості коду в службовому скрипті
+gitleaks|private-key|app/artifacts/cert/server.key,TP,T-20,"закритий ключ TLS у репозиторії (демонстраційний сертифікат апстріму); видалено з дерева, ключ генерується під час розгортання"
+gitleaks|generic-api-key|app/config/env/development.js,TP,T-20,ключ API ZAP у конфігурації; не використовується застосунком — видалено
+gitleaks|generic-api-key|app/config/env/test.js,TP,T-20,те саме
+npm-audit|anymatch@1.2.0 - 2.0.0|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|body-parser@<=1.20.8|app/package-lock.json,TP,T-19,bodyParser.urlencoded/json обробляють кожен запит — DoS досяжний
+npm-audit|brace-expansion@<=1.1.20|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|braces@<3.0.3|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|broadway@<=0.3.6|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|bson@<=1.1.3|app/package-lock.json,FP,,"десеріалізація функцій (evalFunctions) не ввімкнена, дані з довіреної БД"
+npm-audit|chokidar@1.3.0 - 2.1.8|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|connect@2.11.1 - 3.6.4|app/package-lock.json,FP,T-19,helmet у базовій лінії не підключено (код закоментовано); оновлено до helmet 7 і ввімкнено
+npm-audit|cookie@<0.7.0|app/package-lock.json,FP,,застосунок не формує cookie з даних користувача
+npm-audit|csurf@>=1.3.0|app/package-lock.json,FP,,пакет не підключено в коді (рядок закоментовано)
+npm-audit|debug@<=2.6.8 || 4.0.0 - 4.3.0|app/package-lock.json,FP,T-19,helmet у базовій лінії не підключено (код закоментовано); оновлено до helmet 7 і ввімкнено
+npm-audit|decode-uri-component@<=0.5.0|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|express@<=4.21.2 || 5.0.0-alpha.1 - 5.0.0|app/package-lock.json,TP,V-10,res.redirect() з даними запиту використовується в /learn — CVE для res.redirect досяжні
+npm-audit|express-session@1.0.1 - 1.18.1|app/package-lock.json,FP,,вразливість on-headers потребує передачі масиву в writeHead — у коді не трапляється
+npm-audit|finalhandler@<=1.0.5|app/package-lock.json,FP,T-19,helmet у базовій лінії не підключено (код закоментовано); оновлено до helmet 7 і ввімкнено
+npm-audit|flatiron@>=0.1.3|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|forever@>=0.7.4|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|forever-monitor@*|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|fsevents@<=1.2.12|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|glob@<=14.0.5|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|helmet@0.3.0 - 3.20.1|app/package-lock.json,FP,T-19,helmet у базовій лінії не підключено (код закоментовано); оновлено до helmet 7 і ввімкнено
+npm-audit|helmet-csp@1.2.2 - 2.9.0|app/package-lock.json,FP,T-19,helmet у базовій лінії не підключено (код закоментовано); оновлено до helmet 7 і ввімкнено
+npm-audit|i@<0.3.7|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|ini@<1.3.6|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|kind-of@6.0.0 - 6.0.2|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|marked@<=4.0.9|app/package-lock.json,TP,V-06,marked рендерить нотатки користувачів — обхід sanitize підтверджено
+npm-audit|micromatch@<=4.0.7|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|minimatch@<=3.1.3|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|minimist@<=0.2.3 || 1.0.0 - 1.2.5|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|mixin-deep@<1.3.2|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|mkdirp@0.4.1 - 0.5.1|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|mongodb@<=3.1.12|app/package-lock.json,FP,,DoS драйвера потребує зловмисного сервера MongoDB; БД — довірена служба в ізольованій мережі
+npm-audit|mongodb-core@<=3.1.1|app/package-lock.json,FP,,те саме
+npm-audit|ms@<2.0.0|app/package-lock.json,FP,T-19,helmet у базовій лінії не підключено (код закоментовано); оновлено до helmet 7 і ввімкнено
+npm-audit|nconf@<=0.11.3|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|node-pre-gyp@*|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|on-headers@<1.1.0|app/package-lock.json,FP,,те саме
+npm-audit|optimist@>=0.6.0|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|path-to-regexp@<=0.1.12|app/package-lock.json,FP,,"маршрути не містять шаблону з двома параметрами в одному сегменті, ReDoS недосяжний"
+npm-audit|proxy-addr@1.1.0 - 2.0.7|app/package-lock.json,FP,,"trust proxy не ввімкнено, proxy-addr не впливає на рішення"
+npm-audit|qs@<=6.15.5|app/package-lock.json,TP,T-19,qs розбирає req.query у кожному запиті — досяжний
+npm-audit|readdirp@2.2.0 - 2.2.1|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|rimraf@2.3.0 - 3.0.2 || 4.2.0 - 6.1.3|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|semver@2.0.0-alpha - 5.7.1|app/package-lock.json,FP,,"semver розбирає лише версії сервера MongoDB, не дані користувача"
+npm-audit|send@<0.19.0|app/package-lock.json,TP,T-19,express.static віддає ресурси через send — досяжний (низький)
+npm-audit|serve-static@<=1.16.0|app/package-lock.json,TP,T-19,express.static використовується — досяжний (низький)
+npm-audit|set-value@<=2.0.0|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|source-map-resolve@>=0.5.1|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|swig@*|app/package-lock.json,FP,,читання файлу потребує шаблону під контролем зловмисника; шаблони — статичні файли застосунку
+npm-audit|tar@<=8.0.1|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|uglify-js@<2.6.0|app/package-lock.json,FP,,використовується swig лише під час компіляції статичних шаблонів
+npm-audit|underscore@<=1.13.7|app/package-lock.json,FP,,_.template у коді не викликається; бібліотека лише імпортується в config.js
+npm-audit|union-value@<=1.0.0 || 2.0.0|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|y18n@<3.2.2|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
