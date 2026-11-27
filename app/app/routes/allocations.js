@@ -20,6 +20,16 @@ function AllocationsHandler(db) {
             threshold
         } = req.query;
 
+        // Fix V-02: threshold приймається лише як ціле число 0–99.
+        if (threshold !== undefined && threshold !== "" &&
+            !(typeof threshold === "string" && /^\d{1,2}$/.test(threshold))) {
+            return res.status(400).render("allocations", {
+                userId,
+                allocations: [],
+                environmentalScripts
+            });
+        }
+
         allocationsDAO.getByUserIdAndThreshold(userId, threshold, (err, allocations) => {
             if (err) return next(err);
             return res.render("allocations", {
