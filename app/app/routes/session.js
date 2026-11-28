@@ -22,15 +22,17 @@ function SessionHandler(db) {
         });
     };
 
+    // Fix V-04: неавтентифікований — на сторінку входу; автентифікований без ролі
+    // адміністратора — 403 (а не мовчазне перенаправлення).
     this.isAdminUserMiddleware = (req, res, next) => {
-        if (req.session.userId) {
-            return userDAO.getUserById(req.session.userId, (err, user) => {
-               return user && user.isAdmin ? next() : res.redirect("/login");
-            });
+        if (!req.session.userId) {
+            return res.redirect("/login");
         }
-        console.log("redirecting to login");
-        return res.redirect("/login");
-
+        return userDAO.getUserById(req.session.userId, (err, user) => {
+            if (err) return next(err);
+            if (user && user.isAdmin === true) return next();
+            return res.status(403).send("Forbidden");
+        });
     };
 
     this.isLoggedInMiddleware = (req, res, next) => {
