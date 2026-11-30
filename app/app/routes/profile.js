@@ -1,5 +1,4 @@
 const ProfileDAO = require("../data/profile-dao").ProfileDAO;
-const ESAPI = require("node-esapi");
 const {
     environmentalScripts
 } = require("../../config/config");
@@ -21,15 +20,8 @@ function ProfileHandler(db) {
             if (err) return next(err);
             doc.userId = userId;
 
-            // @TODO @FIXME
-            // while the developer intentions were correct in encoding the user supplied input so it
-            // doesn't end up as an XSS attack, the context is incorrect as it is encoding the firstname for HTML
-            // while this same variable is also used in the context of a URL link element
-            doc.website = ESAPI.encoder().encodeForHTML(doc.website);
-            // fix it by replacing the above with another template variable that is used for 
-            // the context of a URL in a link header
-            // doc.website = ESAPI.encoder().encodeForURL(doc.website)
-
+            // Fix V-05: окреме HTML-кодування прибрано — шаблонізатор екранує вивід сам
+            // (подвійне кодування псувало б значення).
             return res.render("profile", {
                 ...doc,
                 environmentalScripts
@@ -48,6 +40,18 @@ function ProfileHandler(db) {
             bankAcc,
             bankRouting
         } = req.body;
+
+        // Fix V-05: ім'я та прізвище — лише літери, пробіл, апостроф і дефіс.
+        const NAME_RE = /^[\p{L}][\p{L} '’-]{0,99}$/u;
+        const badName = [firstName, lastName].some(v => v !== undefined && v !== "" &&
+            (typeof v !== "string" || !NAME_RE.test(v)));
+        if (badName) {
+            return res.status(400).render("profile", {
+                updateError: "First and last name may contain only letters, spaces, apostrophes and hyphens",
+                userId: req.session.userId,
+                environmentalScripts
+            });
+        }
 
         // Fix for Section: ReDoS attack
         // The following regexPattern that is used to validate the bankRouting number is insecure and vulnerable to

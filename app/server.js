@@ -132,13 +132,10 @@ MongoClient.connect(db, (err, db) => {
     routes(app, db);
 
     // Template system setup
+    // Fix V-05 (CWE-79): автоекранування swig увімкнено для всіх шаблонів;
+    // довірений HTML позначається у шаблоні явно фільтром |safe.
     swig.setDefaults({
-        // Autoescape disabled
-        autoescape: false
-        /*
-        // Fix for A3 - XSS, enable auto escaping
-        autoescape: true // default value
-        */
+        autoescape: true
     });
 
     // Insecure HTTP connection
