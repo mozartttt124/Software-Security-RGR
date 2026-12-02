@@ -10,7 +10,8 @@ const swig = require("swig");
 // const helmet = require("helmet");
 const MongoClient = require("mongodb").MongoClient; // Driver for connecting to MongoDB
 const http = require("http");
-const marked = require("marked");
+const { marked } = require("marked");
+const sanitizeHtml = require("sanitize-html");
 //const nosniff = require('dont-sniff-mimetype');
 const app = express(); // Web framework to handle routing requests
 const routes = require("./app/routes");
@@ -123,12 +124,17 @@ MongoClient.connect(db, { useNewUrlParser: true, useUnifiedTopology: true }, (er
     app.use(express.static(`${__dirname}/app/assets`));
 
 
-    // Initializing marked library
-    // Fix for A9 - Insecure Dependencies
-    marked.setOptions({
-        sanitize: true
+    // Fix V-06 (CWE-79, A06): marked 0.3.5 з обхідним sanitize замінено на marked 4.3.0,
+    // а результат рендерингу Markdown очищується sanitize-html за білим списком
+    // тегів і схем URL (лише http, https, mailto) — javascript:/data: відкидаються.
+    const renderMemo = (markdown) => sanitizeHtml(marked.parse(String(markdown || "")), {
+        allowedTags: sanitizeHtml.defaults.allowedTags,
+        allowedAttributes: { a: ["href", "title"] },
+        allowedSchemes: ["http", "https", "mailto"],
+        allowProtocolRelative: false,
+        transformTags: { a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer" }) }
     });
-    app.locals.marked = marked;
+    app.locals.marked = renderMemo;
 
     // Application routes
     routes(app, db);
