@@ -9,6 +9,8 @@ module.exports = {
     cryptoKey: "a_secure_key_for_crypto_here",
     cryptoAlgo: "aes256",
     hostName: "localhost",
+    // Fix V-07: єдина дозволена ціль вихідних запитів модуля research.
+    researchBaseUrl: process.env.RESEARCH_BASE_URL || "https://finance.yahoo.com/quote/",
     environmentalScripts: []
 };
 
