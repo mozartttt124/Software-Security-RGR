@@ -115,8 +115,13 @@ function SessionHandler(db) {
             // by wrapping the below code as a function callback for the method req.session.regenerate()
             // i.e:
             // `req.session.regenerate(() => {})`
-            req.session.userId = user._id;
-            return res.redirect(user.isAdmin ? "/benefits" : "/dashboard");
+            // Fix V-08 (CWE-384): після успішного входу створюється нова сесія,
+            // тож ідентифікатор, відомий до входу, стає недійсним.
+            return req.session.regenerate((regenErr) => {
+                if (regenErr) return next(regenErr);
+                req.session.userId = user._id;
+                return res.redirect(user.isAdmin ? "/benefits" : "/dashboard");
+            });
         });
     };
 

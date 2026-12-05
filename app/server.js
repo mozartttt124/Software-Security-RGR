@@ -78,30 +78,20 @@ MongoClient.connect(db, { useNewUrlParser: true, useUnifiedTopology: true }, (er
     }));
 
     // Enable session management using express middleware
+    // Fix V-08 (CWE-384, CWE-1004, CWE-1275): нестандартна назва cookie, HttpOnly,
+    // SameSite=Lax, обмежений строк життя; Secure — коли застосунок працює за TLS.
     app.use(session({
-        // genid: (req) => {
-        //    return genuuid() // use UUIDs for session IDs
-        //},
+        name: "sessionId",
         secret: cookieSecret,
-        // Both mandatory in Express v4
         saveUninitialized: true,
-        resave: true
-        /*
-        // Fix for A5 - Security MisConfig
-        // Use generic cookie name
-        key: "sessionId",
-        */
-
-        /*
-        // Fix for A3 - XSS
-        // TODO: Add "maxAge"
+        resave: false,
+        rolling: true,
         cookie: {
-            httpOnly: true
-            // Remember to start an HTTPS server to get this working
-            // secure: true
+            httpOnly: true,
+            sameSite: "lax",
+            maxAge: 30 * 60 * 1000,
+            secure: process.env.COOKIE_SECURE === "1"
         }
-        */
-
     }));
 
     /*
