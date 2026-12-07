@@ -60,9 +60,11 @@ function ProfileHandler(db) {
         // --
         // The Fix: Instead of using greedy quantifiers the same regex will work if we omit the second quantifier +
         // const regexPattern = /([0-9]+)\#/;
-        const regexPattern = /([0-9]+)+\#/;
+        // Fix V-11 (CWE-1333): вираз без вкладених квантифікаторів, з якорями
+        // й обмеженням довжини — час перевірки лінійний.
+        const regexPattern = /^[0-9]{1,20}#$/;
         // Allow only numbers with a suffix of the letter #, for example: 'XXXXXX#'
-        const testComplyWithRequirements = regexPattern.test(bankRouting);
+        const testComplyWithRequirements = typeof bankRouting === "string" && regexPattern.test(bankRouting);
         // if the regex test fails we do not allow saving
         if (testComplyWithRequirements !== true) {
             const firstNameSafeString = firstName;
