@@ -64,9 +64,17 @@ const index = (app, db) => {
     app.post("/memos", isLoggedIn, memosHandler.addMemos);
 
     // Handle redirect for learning resources link
+    // Fix V-10 (CWE-601): перенаправлення лише на адреси з білого списку
+    // (точний збіг рядка, без розбору й нормалізації користувацького URL).
+    const LEARNING_RESOURCES = new Set([
+        "https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras"
+    ]);
     app.get("/learn", isLoggedIn, (req, res) => {
-        // Insecure way to handle redirects by taking redirect url from query string
-        return res.redirect(req.query.url);
+        const { url } = req.query;
+        if (typeof url === "string" && LEARNING_RESOURCES.has(url)) {
+            return res.redirect(url);
+        }
+        return res.status(400).send("Unknown learning resource");
     });
 
     // Research Page
