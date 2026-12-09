@@ -10,6 +10,7 @@
     "consolidate": "0.14.5",
     "express": "4.22.3",
     "express-session": "1.19.0",
+    "helmet": "^7.2.0",
     "marked": "^4.3.0",
     "mongodb": "3.7.4",
     "needle": "3.5.0",
