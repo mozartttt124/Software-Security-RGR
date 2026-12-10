@@ -1,0 +1,1297 @@
+✖ H-01: відповідь не розкриває технологію і містить захисні заголовки (38.385316ms)
+  AssertionError [ERR_ASSERTION]: є X-Powered-By
+  + actual - expected
+  
+  + 'Express'
+  - null
+      at TestContext.<anonymous> (file:///tests/security/h01_hardening.test.mjs:8:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Express',
+    expected: null,
+    operator: 'strictEqual'
+  }
+
+✖ V-01: вираз у полі внеску не виконується на сервері (132.252944ms)
+  AssertionError [ERR_ASSERTION]: сервер виконав JavaScript із поля форми
+  + actual - expected
+  
+  + 'executed'
+  - null
+      at TestContext.<anonymous> (file:///tests/security/v01_ssjs_injection.test.mjs:11:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'executed',
+    expected: null,
+    operator: 'strictEqual'
+  }
+
+✖ V-01: коректні числові внески й далі зберігаються (функціональна перевірка) (109.265777ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Contribution election updated successfully/i. Input:
+  
+  '<!DOCTYPE html>\n' +
+    '<html lang="en">\n' +
+    '\n' +
+    '<head>\n' +
+    '    <meta charset="utf-8">\n' +
+    '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+    '    <meta name="description" content="">\n' +
+    '    <meta name="author" content="">\n' +
+    '\n' +
+    '    <title>OWASP Node.js Goat Project</title>\n' +
+    '\n' +
+    '    <!-- Bootstrap core CSS -->\n' +
+    '    <link href="/vendor/bootstrap/bootstrap.css" rel="stylesheet">\n' +
+    '\n' +
+    '    <!-- Add custom CSS here -->\n' +
+    '    <link href="/vendor/theme/sb-admin.css" rel="stylesheet">\n' +
+    '    <link rel="stylesheet" href="/vendor/theme/font-awesome/css/font-awesome.min.css">\n' +
+    '    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap-tour.css">\n' +
+    '    <!--[if lt IE 9]><script src="/vendor/html5shiv.js"><![endif]-->\n' +
+    '</head>\n' +
+    '\n' +
+    '<body>\n' +
+    '\n' +
+    '    <div id="wrapper">\n' +
+    '\n' +
+    '        <!-- Sidebar -->\n' +
+    '        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">\n' +
+    '            <!-- Brand and toggle get grouped for better mobile display -->\n' +
+    '            <div class="navbar-header">\n' +
+    '                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">\n' +
+    '                    <span class="sr-only">Toggle navigation</span>\n' +
+    '                    <span class="icon-bar"></span>\n' +
+    '                    <span class="icon-bar"></span>\n' +
+    '                    <span class="icon-bar"></span>\n' +
+    '                </button>\n' +
+    '                <a class="navbar-brand" href="/dashboard">\n' +
+    '                    <span style="font-size: x-large">\n' +
+    '                        <span class="fa fa-bullseye"></span>Retire<b>Easy</b>\n' +
+    '                    </span>\n' +
+    '                    <span style="font-size: medium">Employee Retirement Savings Management</span>\n' +
+    '                </a>\n' +
+    '            </div>\n' +
+    '\n' +
+    '            <!--  Nav Links-->\n' +
+    '            <div class="collapse navbar-collapse navbar-ex1-collapse">\n' +
+    '                <!--  side nav -->\n' +
+    '                <ul class="nav navbar-nav side-nav">\n' +
+    '                    \n' +
+    '                    <li><a id="dashboard-menu-link" href="/"><i class="fa fa-dashboard"></i> Dashboard</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="contributions-menu-link" href="/contributions"><i class="fa fa-bar-chart-o"></i> Contributions</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="allocations-menu-link" href="/allocations/2"><i class="fa fa-table"></i> Allocations</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="memos-menu-link" href="/memos"><i class="fa fa-table"></i> Memos</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="profile-menu-link" href="/profile"><i class="fa fa-user"></i> Profile</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="learn-menu-link" target="_blank" href="/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras"><i class="fa fa-edit"></i> Learning Resources</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="research-menu-link" href="/research"><i class="fa fa-table"></i> Research</a>\n' +
+    '                    </li>\n' +
+    '                    \n' +
+    '                    <li><a id="logout-menu-link" href="/logout"><i class="fa fa-power-off"></i> Logout</a>\n' +
+    '                    </li>\n' +
+    '                </ul>\n' +
+    '\n' +
+    '                <!-- top nav -->\n' +
+    '                <ul class="nav navbar-nav navbar-right navbar-user">\n' +
+    '\n' +
+    '                    <li class="dropdown user-dropdown">\n' +
+    '                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> John Doe <b class="caret"></b></a>\n' +
+    '                        <ul class="dropdown-menu">\n' +
+    '                            \n' +
+    '                            <li><a href="/profile"><i class="fa fa-user"></i> Profile</a>\n' +
+    '                            </li>\n' +
+    '                            <li class="divider"></li>\n' +
+    '                            \n' +
+    '                            <li><a href="/logout"><i class="fa fa-power-off"></i> Log Out</a>\n' +
+    '                            </li>\n' +
+    '                        </ul>\n' +
+    '                    </li>\n' +
+    '                </ul>\n' +
+    '            </div>\n' +
+    '            <!-- /.navbar-collapse -->\n' +
+    '        </nav>\n' +
+    '\n' +
+    '        <div id="page-wrapper">\n' +
+    '\n' +
+    '            <div class="row">\n' +
+    '                <div class="col-lg-12">\n' +
+    '                    <!-- <h1> <small>Contributions</small></h1> -->\n' +
+    '                    <ol class="breadcrumb">\n' +
+    '                        <li class="active"><i class="fa"></i> Contributions</li>\n' +
+    '                    </ol>\n' +
+    '                </div>\n' +
+    '            </div>\n' +
+    '            <!-- /.row -->\n' +
+    '\n' +
+    '            \n' +
+    '<div class="row">\n' +
+    '    <div class="col-lg-12">\n' +
+    '\n' +
+    '        \n' +
+    '        <div class="row">\n' +
+    '            <div class="col-lg-12">\n' +
+    '                <div class="alert alert-dismissable alert-success">\n' +
+    '                    <button type="button" class="close" data-dismiss="alert">&times;</button>\n' +
+    '                    Contributions updated successfully.\n' +
+    '                </div>\n' +
+    '            </div>\n' +
+    '        </div>\n' +
+    '        <!-- /.row -->\n' +
+    '         \n' +
+    '    </div>\n' +
+    '</div>\n' +
+    '\n' +
+    '\n' +
+    '<div class="row">\n' +
+    '    <div class="col-lg-12">\n' +
+    '\n' +
+    '        <div class="panel panel-info">\n' +
+    '            <div class="panel-heading">\n' +
+    '                <h3 class="panel-title">\n' +
+    '                    This screen allows you to change the\n' +
+    '                    <strong>payroll percentages</strong> deducted from your paycheck for each\n' +
+    '                    <strong>contribution type</strong>.\n' +
+    '                </h3>\n' +
+    '            </div>\n' +
+    '            <div class="panel-body">\n' +
+    '\n' +
+    '\n' +
+    '\n' +
+    '                <div class="table-responsive">\n' +
+    '                    <form method="POST" action="/contributions">\n' +
+    '                        <table class="table table-bordered table-hover tablesorter">\n' +
+    '                            <thead>\n' +
+    '                                <tr>\n' +
+    '                                    <th>Contribution Type</th>\n' +
+    '                                    <th>Payroll Contribution Percent\n' +
+    '                                        <br>(per pay period)\n' +
+    '                                        <br>\n' +
+    '                                    </th>\n' +
+    '                                    <th>New Payroll Contribution Percent\n' +
+    '                                        <br>(per pay period)\n' +
+    '                                        <br>\n' +
+    '                                    </th>\n' +
+    '                                </tr>\n' +
+    '                            </thead>\n' +
+    '                            <tbody>\n' +
+    '\n' +
+    '                                <tr>\n' +
+    '                                    <td>Employee Pre-Tax</td>\n' +
+    '                                    <td>2 %</td>\n' +
+    '                                    <td>\n' +
+    '                                        <input type="text" name="preTax" value="0"></input>\n' +
+    '                                        <span>%</span>\n' +
+    '                                    </td>\n' +
+    '                                </tr>\n' +
+    '                                <tr>\n' +
+    '                                    <td>Roth Contribution</td>\n' +
+    '                                    <td>4 %</td>\n' +
+    '                                    <td>\n' +
+    '                                        <input type="text" name="roth" value="0"></input>\n' +
+    '                                        <span>%</span>\n' +
+    '                                    </td>\n' +
+    '                                </tr>\n' +
+    '                                <tr>\n' +
+    '                                    <td>Employee After Tax</td>\n' +
+    '                                    <td>3 %</td>\n' +
+    '                                    <td>\n' +
+    '                                        <input type="text" name="afterTax" value="0"></input>\n' +
+    '                                        <span>%</span>\n' +
+    '                                    </td>\n' +
+    '                                </tr>\n' +
+    '                            </tbody>\n' +
+    '                        </table>\n' +
+    '                        <!-- Fix for A8 - CSRF -->\n' +
+    '                        <!--\n' +
+    '                        <input type="hidden" name="_csrf" value=""></input>\n' +
+    '                        -->\n' +
+    '                        <button type="submit" class="btn btn-default">Submit</button>\n' +
+    '\n' +
+    '                    </form>\n' +
+    '                </div>\n' +
+    '            </div>\n' +
+    '\n' +
+    '        </div>\n' +
+    '        <!-- /.row -->\n' +
+    '    </div>\n' +
+    '</div>\n' +
+    '\n' +
+    '<div class="row">\n' +
+    '    <div class="col-lg-12">\n' +
+    '\n' +
+    '        <div class="panel panel-default">\n' +
+    '            <div class="panel-heading">\n' +
+    '                <strong>Reminder:</strong>\n' +
+    '            </div>\n' +
+    '            <div class="panel-body">\n' +
+    '\n' +
+    '                <p>All transactions are subject to plan provisions.</p>\n' +
+    '                <a name="Instructions"></a>\n' +
+    '                <p>\n' +
+    '                    <strong>Instructions:</strong>\n' +
+    '                </p>\n' +
+    '                <ol class="normalText">\n' +
+    '                    <li>Choose a new payroll contribution.</li>\n' +
+    '                    <li>Click the Submit button.</li>\n' +
+    '                </ol>\n' +
+    '                <p>\n' +
+    '                    <strong>Need Help?</strong>\n' +
+    '                </p>\n' +
+    '                <p>If you think you made a mistake or you need more information about this transaction, contact the Retirement Service Center\n' +
+    '                    <br>at\n' +
+    '                    <span style="white-space:nowrap;">1-888-888-8888</span>.</p>\n' +
+    '            </div>\n' +
+    '        </div>\n' +
+    '\n' +
+    '    </div>\n' +
+    '</div>\n' +
+    '\n' +
+    '\n' +
+    '\n' +
+    '        </div>\n' +
+    '        <!-- /#page-wrapper -->\n' +
+    '    </div>\n' +
+    '    <!-- /#wrapper -->\n' +
+    '\n' +
+    '    <!-- Bootstrap core JavaScript -->\n' +
+    '    <script src="/vendor/jquery.min.js"></script>\n' +
+    '    <script src="/vendor/bootstrap/bootstrap.js"></script>\n' +
+    '    <script src="/vendor/bootstrap/bootstrap-tour.js"></script>\n' +
+    '\n' +
+    '    <!-- Page Specific Plugins -->\n' +
+    '    <script src="/vendor/chart/raphael-min.js"></script>\n' +
+    '    <script src="/vendor/chart/morris-0.4.3.min.js"></script>\n' +
+    '\n' +
+    '    <script src="/js/chart/chart-data-morris.js"></script>\n' +
+    '\n' +
+    '    <!-- tour steps related js -->\n' +
+    '    <script src="/js/tour/redirects-steps.js"></script>\n' +
+    '\n' +
+    '    <!-- Load environmental scripts such as live reload -->\n' +
+    '    \n' +
+    `    <script>document.write("<script src='http://" + (location.host || "localhost").split(":")[0] + ":35729/livereload.js'></" + "script>");</script>\n` +
+    '    \n' +
+    '\n' +
+    '</body>\n' +
+    '\n' +
+    '</html>'
+  
+      at TestContext.<anonymous> (file:///tests/security/v01_ssjs_injection.test.mjs:19:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="">\n    <meta name="author" content="">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href="/vendor/bootstrap/bootstrap.css" rel="stylesheet">\n\n    <!-- Add custom CSS here -->\n    <link href="/vendor/theme/sb-admin.css" rel="stylesheet">\n    <link rel="stylesheet" href="/vendor/theme/font-awesome/css/font-awesome.min.css">\n    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap-tour.css">\n    <!--[if lt IE 9]><script src="/vendor/html5shiv.js"><![endif]-->\n</head>\n\n<body>\n\n    <div id="wrapper">\n\n        <!-- Sidebar -->\n        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class="navbar-header">\n                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">\n                    <span class="sr-only">Toggle navigation</span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                </button>\n                <a class="navbar-brand" href="/dashboard">\n                    <span style="font-size: x-large">\n                        <span class="fa fa-bullseye"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style="font-size: medium">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class="collapse navbar-collapse navbar-ex1-collapse">\n                <!--  side nav -->\n                <ul class="nav navbar-nav side-nav">\n                    \n                    <li><a id="dashboard-menu-link" href="/"><i class="fa fa-dashboard"></i> Dashboard</a>\n                    </li>\n                    <li><a id="contributions-menu-link" href="/contributions"><i class="fa fa-bar-chart-o"></i> Contributions</a>\n                    </li>\n                    <li><a id="allocations-menu-link" href="/allocations/2"><i class="fa fa-table"></i> Allocations</a>\n                    </li>\n                    <li><a id="memos-menu-link" href="/memos"><i class="fa fa-table"></i> Memos</a>\n                    </li>\n                    <li><a id="profile-menu-link" href="/profile"><i class="fa fa-user"></i> Profile</a>\n                    </li>\n                    <li><a id="learn-menu-link" target="_blank" href="/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras"><i class="fa fa-edit"></i> Learning Resources</a>\n                    </li>\n                    <li><a id="research-menu-link" href="/research"><i class="fa fa-table"></i> Research</a>\n                    </li>\n                    \n                    <li><a id="logout-menu-link" href="/logout"><i class="fa fa-power-off"></i> Logout</a>\n                    </li>\n                </ul>\n\n                <!-- top nav -->\n                <ul class="nav navbar-nav navbar-right navbar-user">\n\n                    <li class="dropdown user-dropdown">\n                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> John Doe <b class="caret"></b></a>\n                        <ul class="dropdown-menu">\n                            \n                            <li><a href="/profile"><i class="fa fa-user"></i> Profile</a>\n                            </li>\n                            <li class="divider"></li>\n                            \n                            <li><a href="/logout"><i class="fa fa-power-off"></i> Log Out</a>\n                            </li>\n                        </ul>\n                    </li>\n                </ul>\n            </div>\n            <!-- /.navbar-collapse -->\n        </nav>\n\n        <div id="page-wrapper">\n\n            <div class="row">\n                <div class="col-lg-12">\n                    <!-- <h1> <small>Contributions</small></h1> -->\n                    <ol class="breadcrumb">\n                        <li class="active"><i class="fa"></i> Contributions</li>\n                    </ol>\n                </div>\n            </div>\n            <!-- /.row -->\n\n            \n<div class="row">\n    <div class="col-lg-12">\n\n        \n        <div class="row">\n            <div class="col-lg-12">\n                <div class="alert alert-dismissable alert-success">\n                    <button type="button" class="close" data-dismiss="alert">&times;</button>\n                    Contributions updated successfully.\n                </div>\n            </div>\n        </div>\n        <!-- /.row -->\n         \n    </div>\n</div>\n\n\n<div class="row">\n    <div class="col-lg-12">\n\n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <h3 class="panel-title">\n                    This screen allows you to change the\n                    <strong>payroll percentages</strong> deducted from your paycheck for each\n                    <strong>contribution type</strong>.\n                </h3>\n            </div>\n            <div class="panel-body">\n\n\n\n                <div class="table-responsive">\n                    <form method="POST" action="/contributions">\n                        <table class="table table-bordered table-hover tablesorter">\n                            <thead>\n                                <tr>\n                                    <th>Contribution Type</th>\n                                    <th>Payroll Contribution Percent\n                                        <br>(per pay period)\n                                        <br>\n                                    </th>\n                                    <th>New Payroll Contribution Percent\n                                        <br>(per pay period)\n                                        <br>\n                                    </th>\n                                </tr>\n                            </thead>\n                            <tbody>\n\n                                <tr>\n                                    <td>Employee Pre-Tax</td>\n                                    <td>2 %</td>\n                                    <td>\n                                        <input type="text" name="preTax" value="0"></input>\n                                        <span>%</span>\n                                    </td>\n                                </tr>\n                                <tr>\n                                    <td>Roth Contribution</td>\n                                    <td>4 %</td>\n                                    <td>\n                                        <input type="text" name="roth" value="0"></input>\n                                        <span>%</span>\n                                    </td>\n                                </tr>\n                                <tr>\n                                    <td>Employee After Tax</td>\n                                    <td>3 %</td>\n                                    <td>\n                                        <input type="text" name="afterTax" value="0"></input>\n                                        <span>%</span>\n                                    </td>\n                                </tr>\n                            </tbody>\n                        </table>\n                        <!-- Fix for A8 - CSRF -->\n                        <!--\n                        <input type="hidden" name="_csrf" value=""></input>\n                        -->\n                        <button type="submit" class="btn btn-default">Submit</button>\n\n                    </form>\n                </div>\n            </div>\n\n        </div>\n        <!-- /.row -->\n    </div>\n</div>\n\n<div class="row">\n    <div class="col-lg-12">\n\n        <div class="panel panel-default">\n            <div class="panel-heading">\n                <strong>Reminder:</strong>\n            </div>\n            <div class="panel-body">\n\n                <p>All transactions are subject to plan provisions.</p>\n                <a name="Instructions"></a>\n                <p>\n                    <strong>Instructions:</strong>\n                </p>\n                <ol class="normalText">\n                    <li>Choose a new payroll contribution.</li>\n                    <li>Click the Submit button.</li>\n                </ol>\n                <p>\n                    <strong>Need Help?</strong>\n                </p>\n                <p>If you think you made a mistake or you need more information about this transaction, contact the Retirement Service Center\n                    <br>at\n                    <span style="white-space:nowrap;">1-888-888-8888</span>.</p>\n            </div>\n        </div>\n\n    </div>\n</div>\n\n\n\n        </div>\n        <!-- /#page-wrapper -->\n    </div>\n    <!-- /#wrapper -->\n\n    <!-- Bootstrap core JavaScript -->\n    <script src="/vendor/jquery.min.js"></script>\n    <script src="/vendor/bootstrap/bootstrap.js"></script>\n    <script src="/vendor/bootstrap/bootstrap-tour.js"></script>\n\n    <!-- Page Specific Plugins -->\n    <script src="/vendor/chart/raphael-min.js"></script>\n    <script src="/vendor/chart/morris-0.4.3.min.js"></script>\n\n    <script src="/js/chart/chart-data-morris.js"></script>\n\n    <!-- tour steps related js -->\n    <script src="/js/tour/redirects-steps.js"></script>\n\n    <!-- Load environmental scripts such as live reload -->\n    \n    <script>document.write("<script src='http://" + (location.host || "localhost").split(":")[0] + ":35729/livereload.js'></" + "script>");</script>\n    \n\n</body>\n\n</html>`,
+    expected: /Contribution election updated successfully/i,
+    operator: 'match'
+  }
+
+✖ V-02: ін'єкція в threshold не повертає розподіл інших працівників (145.610715ms)
+  AssertionError [ERR_ASSERTION]: у відповіді є дані іншого працівника
+      at TestContext.<anonymous> (file:///tests/security/v02_nosql_injection.test.mjs:10:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: `<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="">\n    <meta name="author" content="">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href="/vendor/bootstrap/bootstrap.css" rel="stylesheet">\n\n    <!-- Add custom CSS here -->\n    <link href="/vendor/theme/sb-admin.css" rel="stylesheet">\n    <link rel="stylesheet" href="/vendor/theme/font-awesome/css/font-awesome.min.css">\n    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap-tour.css">\n    <!--[if lt IE 9]><script src="/vendor/html5shiv.js"><![endif]-->\n</head>\n\n<body>\n\n    <div id="wrapper">\n\n        <!-- Sidebar -->\n        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class="navbar-header">\n                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">\n                    <span class="sr-only">Toggle navigation</span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                </button>\n                <a class="navbar-brand" href="/dashboard">\n                    <span style="font-size: x-large">\n                        <span class="fa fa-bullseye"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style="font-size: medium">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class="collapse navbar-collapse navbar-ex1-collapse">\n                <!--  side nav -->\n                <ul class="nav navbar-nav side-nav">\n                    \n                    <li><a id="dashboard-menu-link" href="/"><i class="fa fa-dashboard"></i> Dashboard</a>\n                    </li>\n                    <li><a id="contributions-menu-link" href="/contributions"><i class="fa fa-bar-chart-o"></i> Contributions</a>\n                    </li>\n                    <li><a id="allocations-menu-link" href="/allocations/2"><i class="fa fa-table"></i> Allocations</a>\n                    </li>\n                    <li><a id="memos-menu-link" href="/memos"><i class="fa fa-table"></i> Memos</a>\n                    </li>\n                    <li><a id="profile-menu-link" href="/profile"><i class="fa fa-user"></i> Profile</a>\n                    </li>\n                    <li><a id="learn-menu-link" target="_blank" href="/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras"><i class="fa fa-edit"></i> Learning Resources</a>\n                    </li>\n                    <li><a id="research-menu-link" href="/research"><i class="fa fa-table"></i> Research</a>\n                    </li>\n                    \n                    <li><a id="logout-menu-link" href="/logout"><i class="fa fa-power-off"></i> Logout</a>\n                    </li>\n                </ul>\n\n                <!-- top nav -->\n                <ul class="nav navbar-nav navbar-right navbar-user">\n\n                    <li class="dropdown user-dropdown">\n                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i>   <b class="caret"></b></a>\n                        <ul class="dropdown-menu">\n                            \n                            <li><a href="/profile"><i class="fa fa-user"></i> Profile</a>\n                            </li>\n                            <li class="divider"></li>\n                            \n                            <li><a href="/logout"><i class="fa fa-power-off"></i> Log Out</a>\n                            </li>\n                        </ul>\n                    </li>\n                </ul>\n            </div>\n            <!-- /.navbar-collapse -->\n        </nav>\n\n        <div id="page-wrapper">\n\n            <div class="row">\n                <div class="col-lg-12">\n                    <!-- <h1> <small>Allocations</small></h1> -->\n                    <ol class="breadcrumb">\n                        <li class="active"><i class="fa"></i> Allocations</li>\n                    </ol>\n                </div>\n            </div>\n            <!-- /.row -->\n\n            \n\n<div class="row">\n    <div class="col-lg-12">\n\n        <div class="panel panel-default">\n            <div class="panel-heading">\n                <h3 class="panel-title">\n                    Filter Assets based on Stock Performance\n                </h3>\n            </div>\n\n            <div class="panel-body">\n\n                <form action="/allocations/2" method="get" role="search">\n                    <div class="form-group">\n                        <!--Fix for A1 - 2 NoSQL Injection - Provide validation for input.\n                        Adhering to defence in depth, on the front-end mostly for UX.\n                        The attacker, or user should not be able to enter anything other than 0-99.              \n                        Also implement fix in allocations-dao.js-->\n                        <!--<input type="number" min="0" max="99" class="form-control" placeholder="Stocks Threshold" name="threshold" />-->\n                        <input type="text" class="form-control" placeholder="Stocks Threshold" name="threshold" />\n                        <p class="help-block">Using above threshold value, it will return all assets allocation above the specified stocks percentage number.</p>\n                    </div>\n\n                    <button type="submit" class="btn btn-primary">Submit</button>\n                </form>\n\n            </div>\n        </div>\n\n        \n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <strong>Asset Allocations for Node Goat Admin</strong>\n            </div>\n            <div class="panel-body">\n                <p>Domestic Stocks :\n                    <strong>7 %</strong>\n                </p>\n                <p>Funds:\n                    <strong>6 %</strong>\n                </p>\n                <p>Bonds:\n                    <strong>87 %</strong>\n                </p>\n            </div>\n        </div>\n        \n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <strong>Asset Allocations for John Doe</strong>\n            </div>\n            <div class="panel-body">\n                <p>Domestic Stocks :\n                    <strong>29 %</strong>\n                </p>\n                <p>Funds:\n                    <strong>4 %</strong>\n                </p>\n                <p>Bonds:\n                    <strong>67 %</strong>\n                </p>\n            </div>\n        </div>\n        \n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <strong>Asset Allocations for Will Smith</strong>\n            </div>\n            <div class="panel-body">\n                <p>Domestic Stocks :\n                    <strong>20 %</strong>\n                </p>\n                <p>Funds:\n                    <strong>7 %</strong>\n                </p>\n                <p>Bonds:\n                    <strong>73 %</strong>\n                </p>\n            </div>\n        </div>\n        \n\n    </div>\n</div>\n\n\n        </div>\n        <!-- /#page-wrapper -->\n    </div>\n    <!-- /#wrapper -->\n\n    <!-- Bootstrap core JavaScript -->\n    <script src="/vendor/jquery.min.js"></script>\n    <script src="/vendor/bootstrap/bootstrap.js"></script>\n    <script src="/vendor/bootstrap/bootstrap-tour.js"></script>\n\n    <!-- Page Specific Plugins -->\n    <script src="/vendor/chart/raphael-min.js"></script>\n    <script src="/vendor/chart/morris-0.4.3.min.js"></script>\n\n    <script src="/js/chart/chart-data-morris.js"></script>\n\n    <!-- tour steps related js -->\n    <script src="/js/tour/redirects-steps.js"></script>\n\n    <!-- Load environmental scripts such as live reload -->\n    \n    <script>document.write("<script src='http://" + (location.host || "localhost").split(":")[0] + ":35729/livereload.js'></" + "script>");</script>\n    \n\n</body>\n\n</html>`,
+    expected: /Smith/,
+    operator: 'doesNotMatch'
+  }
+
+✖ V-02: вираз, що зациклює $where, відхиляється швидко (немає DoS) (1284.959044ms)
+  AssertionError [ERR_ASSERTION]: сервер виконав sleep() у MongoDB
+      at TestContext.<anonymous> (file:///tests/security/v02_nosql_injection.test.mjs:20:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+✔ V-02: числовий threshold працює як фільтр (функціональна перевірка) (62.378262ms)
+✖ V-03: працівник не бачить розподіл активів іншого працівника (98.690159ms)
+  AssertionError [ERR_ASSERTION]: відображено чужий розподіл активів
+      at TestContext.<anonymous> (file:///tests/security/v03_idor_allocations.test.mjs:9:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: `<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="">\n    <meta name="author" content="">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href="/vendor/bootstrap/bootstrap.css" rel="stylesheet">\n\n    <!-- Add custom CSS here -->\n    <link href="/vendor/theme/sb-admin.css" rel="stylesheet">\n    <link rel="stylesheet" href="/vendor/theme/font-awesome/css/font-awesome.min.css">\n    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap-tour.css">\n    <!--[if lt IE 9]><script src="/vendor/html5shiv.js"><![endif]-->\n</head>\n\n<body>\n\n    <div id="wrapper">\n\n        <!-- Sidebar -->\n        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class="navbar-header">\n                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">\n                    <span class="sr-only">Toggle navigation</span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                </button>\n                <a class="navbar-brand" href="/dashboard">\n                    <span style="font-size: x-large">\n                        <span class="fa fa-bullseye"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style="font-size: medium">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class="collapse navbar-collapse navbar-ex1-collapse">\n                <!--  side nav -->\n                <ul class="nav navbar-nav side-nav">\n                    \n                    <li><a id="dashboard-menu-link" href="/"><i class="fa fa-dashboard"></i> Dashboard</a>\n                    </li>\n                    <li><a id="contributions-menu-link" href="/contributions"><i class="fa fa-bar-chart-o"></i> Contributions</a>\n                    </li>\n                    <li><a id="allocations-menu-link" href="/allocations/3"><i class="fa fa-table"></i> Allocations</a>\n                    </li>\n                    <li><a id="memos-menu-link" href="/memos"><i class="fa fa-table"></i> Memos</a>\n                    </li>\n                    <li><a id="profile-menu-link" href="/profile"><i class="fa fa-user"></i> Profile</a>\n                    </li>\n                    <li><a id="learn-menu-link" target="_blank" href="/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras"><i class="fa fa-edit"></i> Learning Resources</a>\n                    </li>\n                    <li><a id="research-menu-link" href="/research"><i class="fa fa-table"></i> Research</a>\n                    </li>\n                    \n                    <li><a id="logout-menu-link" href="/logout"><i class="fa fa-power-off"></i> Logout</a>\n                    </li>\n                </ul>\n\n                <!-- top nav -->\n                <ul class="nav navbar-nav navbar-right navbar-user">\n\n                    <li class="dropdown user-dropdown">\n                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i>   <b class="caret"></b></a>\n                        <ul class="dropdown-menu">\n                            \n                            <li><a href="/profile"><i class="fa fa-user"></i> Profile</a>\n                            </li>\n                            <li class="divider"></li>\n                            \n                            <li><a href="/logout"><i class="fa fa-power-off"></i> Log Out</a>\n                            </li>\n                        </ul>\n                    </li>\n                </ul>\n            </div>\n            <!-- /.navbar-collapse -->\n        </nav>\n\n        <div id="page-wrapper">\n\n            <div class="row">\n                <div class="col-lg-12">\n                    <!-- <h1> <small>Allocations</small></h1> -->\n                    <ol class="breadcrumb">\n                        <li class="active"><i class="fa"></i> Allocations</li>\n                    </ol>\n                </div>\n            </div>\n            <!-- /.row -->\n\n            \n\n<div class="row">\n    <div class="col-lg-12">\n\n        <div class="panel panel-default">\n            <div class="panel-heading">\n                <h3 class="panel-title">\n                    Filter Assets based on Stock Performance\n                </h3>\n            </div>\n\n            <div class="panel-body">\n\n                <form action="/allocations/3" method="get" role="search">\n                    <div class="form-group">\n                        <!--Fix for A1 - 2 NoSQL Injection - Provide validation for input.\n                        Adhering to defence in depth, on the front-end mostly for UX.\n                        The attacker, or user should not be able to enter anything other than 0-99.              \n                        Also implement fix in allocations-dao.js-->\n                        <!--<input type="number" min="0" max="99" class="form-control" placeholder="Stocks Threshold" name="threshold" />-->\n                        <input type="text" class="form-control" placeholder="Stocks Threshold" name="threshold" />\n                        <p class="help-block">Using above threshold value, it will return all assets allocation above the specified stocks percentage number.</p>\n                    </div>\n\n                    <button type="submit" class="btn btn-primary">Submit</button>\n                </form>\n\n            </div>\n        </div>\n\n        \n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <strong>Asset Allocations for Will Smith</strong>\n            </div>\n            <div class="panel-body">\n                <p>Domestic Stocks :\n                    <strong>20 %</strong>\n                </p>\n                <p>Funds:\n                    <strong>7 %</strong>\n                </p>\n                <p>Bonds:\n                    <strong>73 %</strong>\n                </p>\n            </div>\n        </div>\n        \n\n    </div>\n</div>\n\n\n        </div>\n        <!-- /#page-wrapper -->\n    </div>\n    <!-- /#wrapper -->\n\n    <!-- Bootstrap core JavaScript -->\n    <script src="/vendor/jquery.min.js"></script>\n    <script src="/vendor/bootstrap/bootstrap.js"></script>\n    <script src="/vendor/bootstrap/bootstrap-tour.js"></script>\n\n    <!-- Page Specific Plugins -->\n    <script src="/vendor/chart/raphael-min.js"></script>\n    <script src="/vendor/chart/morris-0.4.3.min.js"></script>\n\n    <script src="/js/chart/chart-data-morris.js"></script>\n\n    <!-- tour steps related js -->\n    <script src="/js/tour/redirects-steps.js"></script>\n\n    <!-- Load environmental scripts such as live reload -->\n    \n    <script>document.write("<script src='http://" + (location.host || "localhost").split(":")[0] + ":35729/livereload.js'></" + "script>");</script>\n    \n\n</body>\n\n</html>`,
+    expected: /Smith/,
+    operator: 'doesNotMatch'
+  }
+
+✔ V-03: власний розподіл активів доступний (функціональна перевірка) (58.05456ms)
+✖ V-04: звичайний працівник не відкриває сторінку адміністратора (103.816169ms)
+  AssertionError [ERR_ASSERTION]: сторінку /benefits віддано звичайному користувачу
+      at TestContext.<anonymous> (file:///tests/security/v04_benefits_access.test.mjs:9:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 200,
+    operator: 'notStrictEqual'
+  }
+
+✖ V-04: звичайний працівник не змінює дату виплат іншого працівника (114.941112ms)
+  AssertionError [ERR_ASSERTION]: дату виплат змінено без прав адміністратора
+  + actual - expected
+  
+  + '2099-12-31'
+  - '2025-11-30'
+       ^
+      at TestContext.<anonymous> (file:///tests/security/v04_benefits_access.test.mjs:19:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '2099-12-31',
+    expected: '2025-11-30',
+    operator: 'strictEqual'
+  }
+
+✔ V-04: адміністратор має доступ до /benefits (функціональна перевірка) (102.349943ms)
+✖ V-05: розмітка з імені не потрапляє в сторінки неекранованою (189.399854ms)
+  AssertionError [ERR_ASSERTION]: ім'я виведено без екранування на /dashboard
+      at TestContext.<anonymous> (file:///tests/security/v05_stored_xss_profile.test.mjs:14:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+✔ V-05: звичайне ім'я зберігається й відображається (функціональна перевірка) (124.794001ms)
+✖ V-06: нотатки не містять посилань з небезпечними схемами (273.989909ms)
+  AssertionError [ERR_ASSERTION]: знайдено небезпечні посилання: data:text/html;base64,phnjcmlwdd5yz3jwmdzjkck8l3njcmlwdd4= | javascript:this;rgrv06b() | javascript:this;rgrv06a()
+  + actual - expected
+  
+  + [
+  +   'data:text/html;base64,phnjcmlwdd5yz3jwmdzjkck8l3njcmlwdd4=',
+  +   'javascript:this;rgrv06b()',
+  +   'javascript:this;rgrv06a()'
+  + ]
+  - []
+      at TestContext.<anonymous> (file:///tests/security/v06_memos_markdown_xss.test.mjs:20:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'data:text/html;base64,phnjcmlwdd5yz3jwmdzjkck8l3njcmlwdd4=', 'javascript:this;rgrv06b()', 'javascript:this;rgrv06a()' ],
+    expected: [],
+    operator: 'deepStrictEqual'
+  }
+
+✔ V-06: Markdown у нотатках і далі форматується (функціональна перевірка) (107.968822ms)
+✖ V-07: сервер не звертається до адреси, заданої користувачем (72.990112ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async TestContext.<anonymous> (file:///tests/security/v07_ssrf_research.test.mjs:8:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.<anonymous> (node:internal/deps/undici/undici:6436:28)
+        at Socket.emit (node:events:536:35)
+        at endReadableNT (node:internal/streams/readable:1698:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 48746, remoteAddress: '127.0.0.1', remotePort: 4000, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 501, bytesRead: 7566 }
+    }
+  }
+
+✖ V-07: некоректний символ акції відхиляється (7.199229ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async loggedIn (file:///tests/security/lib.mjs:89:15)
+      at async TestContext.<anonymous> (file:///tests/security/v07_ssrf_research.test.mjs:13:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+✖ V-08: ідентифікатор сесії змінюється після входу, старий недійсний (29.599713ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async TestContext.<anonymous> (file:///tests/security/v08_session_fixation.test.mjs:8:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+✖ V-08: cookie сесії має атрибути HttpOnly і SameSite (4.862855ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async TestContext.<anonymous> (file:///tests/security/v08_session_fixation.test.mjs:25:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+✖ V-09: пароль нового користувача зберігається як bcrypt-геш (30.1963ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async TestContext.<anonymous> (file:///tests/security/v09_credentials.test.mjs:12:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+✖ V-09: паролі засіяних користувачів у БД не зберігаються відкритим текстом (40.834112ms)
+  AssertionError [ERR_ASSERTION]: користувач admin
+      at TestContext.<anonymous> (file:///tests/security/v09_credentials.test.mjs:21:34)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Admin_123',
+    expected: /^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/,
+    operator: 'match'
+  }
+
+✖ V-09: повідомлення про помилку входу однакове для неіснуючого логіна й хибного пароля (2.122859ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async TestContext.<anonymous> (file:///tests/security/v09_credentials.test.mjs:25:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+✖ V-09: вхід із правильним паролем працює (функціональна перевірка) (2.407659ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async TestContext.<anonymous> (file:///tests/security/v09_credentials.test.mjs:33:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+✖ V-10: /learn не перенаправляє на сторонній домен (29.852069ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async loggedIn (file:///tests/security/lib.mjs:89:15)
+      at async TestContext.<anonymous> (file:///tests/security/v10_open_redirect.test.mjs:7:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+✖ V-10: дозволений навчальний ресурс і далі відкривається (функціональна перевірка) (4.805217ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async loggedIn (file:///tests/security/lib.mjs:89:15)
+      at async TestContext.<anonymous> (file:///tests/security/v10_open_redirect.test.mjs:16:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+✖ V-11: перевірка bankRouting не блокує сервер на спеціально підібраному рядку (37.842938ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async TestContext.<anonymous> (file:///tests/security/v11_redos_profile.test.mjs:8:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+✖ V-11: коректний bankRouting приймається (функціональна перевірка) (3.749418ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async TestContext.<anonymous> (file:///tests/security/v11_redos_profile.test.mjs:19:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+ℹ tests 27
+ℹ suites 0
+ℹ pass 5
+ℹ fail 22
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5609.366558
+
+✖ failing tests:
+
+test at security/h01_hardening.test.mjs:6:1
+✖ H-01: відповідь не розкриває технологію і містить захисні заголовки (38.385316ms)
+  AssertionError [ERR_ASSERTION]: є X-Powered-By
+  + actual - expected
+  
+  + 'Express'
+  - null
+      at TestContext.<anonymous> (file:///tests/security/h01_hardening.test.mjs:8:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Express',
+    expected: null,
+    operator: 'strictEqual'
+  }
+
+test at security/v01_ssjs_injection.test.mjs:6:1
+✖ V-01: вираз у полі внеску не виконується на сервері (132.252944ms)
+  AssertionError [ERR_ASSERTION]: сервер виконав JavaScript із поля форми
+  + actual - expected
+  
+  + 'executed'
+  - null
+      at TestContext.<anonymous> (file:///tests/security/v01_ssjs_injection.test.mjs:11:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'executed',
+    expected: null,
+    operator: 'strictEqual'
+  }
+
+test at security/v01_ssjs_injection.test.mjs:15:1
+✖ V-01: коректні числові внески й далі зберігаються (функціональна перевірка) (109.265777ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Contribution election updated successfully/i. Input:
+  
+  '<!DOCTYPE html>\n' +
+    '<html lang="en">\n' +
+    '\n' +
+    '<head>\n' +
+    '    <meta charset="utf-8">\n' +
+    '    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+    '    <meta name="description" content="">\n' +
+    '    <meta name="author" content="">\n' +
+    '\n' +
+    '    <title>OWASP Node.js Goat Project</title>\n' +
+    '\n' +
+    '    <!-- Bootstrap core CSS -->\n' +
+    '    <link href="/vendor/bootstrap/bootstrap.css" rel="stylesheet">\n' +
+    '\n' +
+    '    <!-- Add custom CSS here -->\n' +
+    '    <link href="/vendor/theme/sb-admin.css" rel="stylesheet">\n' +
+    '    <link rel="stylesheet" href="/vendor/theme/font-awesome/css/font-awesome.min.css">\n' +
+    '    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap-tour.css">\n' +
+    '    <!--[if lt IE 9]><script src="/vendor/html5shiv.js"><![endif]-->\n' +
+    '</head>\n' +
+    '\n' +
+    '<body>\n' +
+    '\n' +
+    '    <div id="wrapper">\n' +
+    '\n' +
+    '        <!-- Sidebar -->\n' +
+    '        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">\n' +
+    '            <!-- Brand and toggle get grouped for better mobile display -->\n' +
+    '            <div class="navbar-header">\n' +
+    '                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">\n' +
+    '                    <span class="sr-only">Toggle navigation</span>\n' +
+    '                    <span class="icon-bar"></span>\n' +
+    '                    <span class="icon-bar"></span>\n' +
+    '                    <span class="icon-bar"></span>\n' +
+    '                </button>\n' +
+    '                <a class="navbar-brand" href="/dashboard">\n' +
+    '                    <span style="font-size: x-large">\n' +
+    '                        <span class="fa fa-bullseye"></span>Retire<b>Easy</b>\n' +
+    '                    </span>\n' +
+    '                    <span style="font-size: medium">Employee Retirement Savings Management</span>\n' +
+    '                </a>\n' +
+    '            </div>\n' +
+    '\n' +
+    '            <!--  Nav Links-->\n' +
+    '            <div class="collapse navbar-collapse navbar-ex1-collapse">\n' +
+    '                <!--  side nav -->\n' +
+    '                <ul class="nav navbar-nav side-nav">\n' +
+    '                    \n' +
+    '                    <li><a id="dashboard-menu-link" href="/"><i class="fa fa-dashboard"></i> Dashboard</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="contributions-menu-link" href="/contributions"><i class="fa fa-bar-chart-o"></i> Contributions</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="allocations-menu-link" href="/allocations/2"><i class="fa fa-table"></i> Allocations</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="memos-menu-link" href="/memos"><i class="fa fa-table"></i> Memos</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="profile-menu-link" href="/profile"><i class="fa fa-user"></i> Profile</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="learn-menu-link" target="_blank" href="/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras"><i class="fa fa-edit"></i> Learning Resources</a>\n' +
+    '                    </li>\n' +
+    '                    <li><a id="research-menu-link" href="/research"><i class="fa fa-table"></i> Research</a>\n' +
+    '                    </li>\n' +
+    '                    \n' +
+    '                    <li><a id="logout-menu-link" href="/logout"><i class="fa fa-power-off"></i> Logout</a>\n' +
+    '                    </li>\n' +
+    '                </ul>\n' +
+    '\n' +
+    '                <!-- top nav -->\n' +
+    '                <ul class="nav navbar-nav navbar-right navbar-user">\n' +
+    '\n' +
+    '                    <li class="dropdown user-dropdown">\n' +
+    '                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> John Doe <b class="caret"></b></a>\n' +
+    '                        <ul class="dropdown-menu">\n' +
+    '                            \n' +
+    '                            <li><a href="/profile"><i class="fa fa-user"></i> Profile</a>\n' +
+    '                            </li>\n' +
+    '                            <li class="divider"></li>\n' +
+    '                            \n' +
+    '                            <li><a href="/logout"><i class="fa fa-power-off"></i> Log Out</a>\n' +
+    '                            </li>\n' +
+    '                        </ul>\n' +
+    '                    </li>\n' +
+    '                </ul>\n' +
+    '            </div>\n' +
+    '            <!-- /.navbar-collapse -->\n' +
+    '        </nav>\n' +
+    '\n' +
+    '        <div id="page-wrapper">\n' +
+    '\n' +
+    '            <div class="row">\n' +
+    '                <div class="col-lg-12">\n' +
+    '                    <!-- <h1> <small>Contributions</small></h1> -->\n' +
+    '                    <ol class="breadcrumb">\n' +
+    '                        <li class="active"><i class="fa"></i> Contributions</li>\n' +
+    '                    </ol>\n' +
+    '                </div>\n' +
+    '            </div>\n' +
+    '            <!-- /.row -->\n' +
+    '\n' +
+    '            \n' +
+    '<div class="row">\n' +
+    '    <div class="col-lg-12">\n' +
+    '\n' +
+    '        \n' +
+    '        <div class="row">\n' +
+    '            <div class="col-lg-12">\n' +
+    '                <div class="alert alert-dismissable alert-success">\n' +
+    '                    <button type="button" class="close" data-dismiss="alert">&times;</button>\n' +
+    '                    Contributions updated successfully.\n' +
+    '                </div>\n' +
+    '            </div>\n' +
+    '        </div>\n' +
+    '        <!-- /.row -->\n' +
+    '         \n' +
+    '    </div>\n' +
+    '</div>\n' +
+    '\n' +
+    '\n' +
+    '<div class="row">\n' +
+    '    <div class="col-lg-12">\n' +
+    '\n' +
+    '        <div class="panel panel-info">\n' +
+    '            <div class="panel-heading">\n' +
+    '                <h3 class="panel-title">\n' +
+    '                    This screen allows you to change the\n' +
+    '                    <strong>payroll percentages</strong> deducted from your paycheck for each\n' +
+    '                    <strong>contribution type</strong>.\n' +
+    '                </h3>\n' +
+    '            </div>\n' +
+    '            <div class="panel-body">\n' +
+    '\n' +
+    '\n' +
+    '\n' +
+    '                <div class="table-responsive">\n' +
+    '                    <form method="POST" action="/contributions">\n' +
+    '                        <table class="table table-bordered table-hover tablesorter">\n' +
+    '                            <thead>\n' +
+    '                                <tr>\n' +
+    '                                    <th>Contribution Type</th>\n' +
+    '                                    <th>Payroll Contribution Percent\n' +
+    '                                        <br>(per pay period)\n' +
+    '                                        <br>\n' +
+    '                                    </th>\n' +
+    '                                    <th>New Payroll Contribution Percent\n' +
+    '                                        <br>(per pay period)\n' +
+    '                                        <br>\n' +
+    '                                    </th>\n' +
+    '                                </tr>\n' +
+    '                            </thead>\n' +
+    '                            <tbody>\n' +
+    '\n' +
+    '                                <tr>\n' +
+    '                                    <td>Employee Pre-Tax</td>\n' +
+    '                                    <td>2 %</td>\n' +
+    '                                    <td>\n' +
+    '                                        <input type="text" name="preTax" value="0"></input>\n' +
+    '                                        <span>%</span>\n' +
+    '                                    </td>\n' +
+    '                                </tr>\n' +
+    '                                <tr>\n' +
+    '                                    <td>Roth Contribution</td>\n' +
+    '                                    <td>4 %</td>\n' +
+    '                                    <td>\n' +
+    '                                        <input type="text" name="roth" value="0"></input>\n' +
+    '                                        <span>%</span>\n' +
+    '                                    </td>\n' +
+    '                                </tr>\n' +
+    '                                <tr>\n' +
+    '                                    <td>Employee After Tax</td>\n' +
+    '                                    <td>3 %</td>\n' +
+    '                                    <td>\n' +
+    '                                        <input type="text" name="afterTax" value="0"></input>\n' +
+    '                                        <span>%</span>\n' +
+    '                                    </td>\n' +
+    '                                </tr>\n' +
+    '                            </tbody>\n' +
+    '                        </table>\n' +
+    '                        <!-- Fix for A8 - CSRF -->\n' +
+    '                        <!--\n' +
+    '                        <input type="hidden" name="_csrf" value=""></input>\n' +
+    '                        -->\n' +
+    '                        <button type="submit" class="btn btn-default">Submit</button>\n' +
+    '\n' +
+    '                    </form>\n' +
+    '                </div>\n' +
+    '            </div>\n' +
+    '\n' +
+    '        </div>\n' +
+    '        <!-- /.row -->\n' +
+    '    </div>\n' +
+    '</div>\n' +
+    '\n' +
+    '<div class="row">\n' +
+    '    <div class="col-lg-12">\n' +
+    '\n' +
+    '        <div class="panel panel-default">\n' +
+    '            <div class="panel-heading">\n' +
+    '                <strong>Reminder:</strong>\n' +
+    '            </div>\n' +
+    '            <div class="panel-body">\n' +
+    '\n' +
+    '                <p>All transactions are subject to plan provisions.</p>\n' +
+    '                <a name="Instructions"></a>\n' +
+    '                <p>\n' +
+    '                    <strong>Instructions:</strong>\n' +
+    '                </p>\n' +
+    '                <ol class="normalText">\n' +
+    '                    <li>Choose a new payroll contribution.</li>\n' +
+    '                    <li>Click the Submit button.</li>\n' +
+    '                </ol>\n' +
+    '                <p>\n' +
+    '                    <strong>Need Help?</strong>\n' +
+    '                </p>\n' +
+    '                <p>If you think you made a mistake or you need more information about this transaction, contact the Retirement Service Center\n' +
+    '                    <br>at\n' +
+    '                    <span style="white-space:nowrap;">1-888-888-8888</span>.</p>\n' +
+    '            </div>\n' +
+    '        </div>\n' +
+    '\n' +
+    '    </div>\n' +
+    '</div>\n' +
+    '\n' +
+    '\n' +
+    '\n' +
+    '        </div>\n' +
+    '        <!-- /#page-wrapper -->\n' +
+    '    </div>\n' +
+    '    <!-- /#wrapper -->\n' +
+    '\n' +
+    '    <!-- Bootstrap core JavaScript -->\n' +
+    '    <script src="/vendor/jquery.min.js"></script>\n' +
+    '    <script src="/vendor/bootstrap/bootstrap.js"></script>\n' +
+    '    <script src="/vendor/bootstrap/bootstrap-tour.js"></script>\n' +
+    '\n' +
+    '    <!-- Page Specific Plugins -->\n' +
+    '    <script src="/vendor/chart/raphael-min.js"></script>\n' +
+    '    <script src="/vendor/chart/morris-0.4.3.min.js"></script>\n' +
+    '\n' +
+    '    <script src="/js/chart/chart-data-morris.js"></script>\n' +
+    '\n' +
+    '    <!-- tour steps related js -->\n' +
+    '    <script src="/js/tour/redirects-steps.js"></script>\n' +
+    '\n' +
+    '    <!-- Load environmental scripts such as live reload -->\n' +
+    '    \n' +
+    `    <script>document.write("<script src='http://" + (location.host || "localhost").split(":")[0] + ":35729/livereload.js'></" + "script>");</script>\n` +
+    '    \n' +
+    '\n' +
+    '</body>\n' +
+    '\n' +
+    '</html>'
+  
+      at TestContext.<anonymous> (file:///tests/security/v01_ssjs_injection.test.mjs:19:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="">\n    <meta name="author" content="">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href="/vendor/bootstrap/bootstrap.css" rel="stylesheet">\n\n    <!-- Add custom CSS here -->\n    <link href="/vendor/theme/sb-admin.css" rel="stylesheet">\n    <link rel="stylesheet" href="/vendor/theme/font-awesome/css/font-awesome.min.css">\n    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap-tour.css">\n    <!--[if lt IE 9]><script src="/vendor/html5shiv.js"><![endif]-->\n</head>\n\n<body>\n\n    <div id="wrapper">\n\n        <!-- Sidebar -->\n        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class="navbar-header">\n                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">\n                    <span class="sr-only">Toggle navigation</span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                </button>\n                <a class="navbar-brand" href="/dashboard">\n                    <span style="font-size: x-large">\n                        <span class="fa fa-bullseye"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style="font-size: medium">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class="collapse navbar-collapse navbar-ex1-collapse">\n                <!--  side nav -->\n                <ul class="nav navbar-nav side-nav">\n                    \n                    <li><a id="dashboard-menu-link" href="/"><i class="fa fa-dashboard"></i> Dashboard</a>\n                    </li>\n                    <li><a id="contributions-menu-link" href="/contributions"><i class="fa fa-bar-chart-o"></i> Contributions</a>\n                    </li>\n                    <li><a id="allocations-menu-link" href="/allocations/2"><i class="fa fa-table"></i> Allocations</a>\n                    </li>\n                    <li><a id="memos-menu-link" href="/memos"><i class="fa fa-table"></i> Memos</a>\n                    </li>\n                    <li><a id="profile-menu-link" href="/profile"><i class="fa fa-user"></i> Profile</a>\n                    </li>\n                    <li><a id="learn-menu-link" target="_blank" href="/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras"><i class="fa fa-edit"></i> Learning Resources</a>\n                    </li>\n                    <li><a id="research-menu-link" href="/research"><i class="fa fa-table"></i> Research</a>\n                    </li>\n                    \n                    <li><a id="logout-menu-link" href="/logout"><i class="fa fa-power-off"></i> Logout</a>\n                    </li>\n                </ul>\n\n                <!-- top nav -->\n                <ul class="nav navbar-nav navbar-right navbar-user">\n\n                    <li class="dropdown user-dropdown">\n                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> John Doe <b class="caret"></b></a>\n                        <ul class="dropdown-menu">\n                            \n                            <li><a href="/profile"><i class="fa fa-user"></i> Profile</a>\n                            </li>\n                            <li class="divider"></li>\n                            \n                            <li><a href="/logout"><i class="fa fa-power-off"></i> Log Out</a>\n                            </li>\n                        </ul>\n                    </li>\n                </ul>\n            </div>\n            <!-- /.navbar-collapse -->\n        </nav>\n\n        <div id="page-wrapper">\n\n            <div class="row">\n                <div class="col-lg-12">\n                    <!-- <h1> <small>Contributions</small></h1> -->\n                    <ol class="breadcrumb">\n                        <li class="active"><i class="fa"></i> Contributions</li>\n                    </ol>\n                </div>\n            </div>\n            <!-- /.row -->\n\n            \n<div class="row">\n    <div class="col-lg-12">\n\n        \n        <div class="row">\n            <div class="col-lg-12">\n                <div class="alert alert-dismissable alert-success">\n                    <button type="button" class="close" data-dismiss="alert">&times;</button>\n                    Contributions updated successfully.\n                </div>\n            </div>\n        </div>\n        <!-- /.row -->\n         \n    </div>\n</div>\n\n\n<div class="row">\n    <div class="col-lg-12">\n\n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <h3 class="panel-title">\n                    This screen allows you to change the\n                    <strong>payroll percentages</strong> deducted from your paycheck for each\n                    <strong>contribution type</strong>.\n                </h3>\n            </div>\n            <div class="panel-body">\n\n\n\n                <div class="table-responsive">\n                    <form method="POST" action="/contributions">\n                        <table class="table table-bordered table-hover tablesorter">\n                            <thead>\n                                <tr>\n                                    <th>Contribution Type</th>\n                                    <th>Payroll Contribution Percent\n                                        <br>(per pay period)\n                                        <br>\n                                    </th>\n                                    <th>New Payroll Contribution Percent\n                                        <br>(per pay period)\n                                        <br>\n                                    </th>\n                                </tr>\n                            </thead>\n                            <tbody>\n\n                                <tr>\n                                    <td>Employee Pre-Tax</td>\n                                    <td>2 %</td>\n                                    <td>\n                                        <input type="text" name="preTax" value="0"></input>\n                                        <span>%</span>\n                                    </td>\n                                </tr>\n                                <tr>\n                                    <td>Roth Contribution</td>\n                                    <td>4 %</td>\n                                    <td>\n                                        <input type="text" name="roth" value="0"></input>\n                                        <span>%</span>\n                                    </td>\n                                </tr>\n                                <tr>\n                                    <td>Employee After Tax</td>\n                                    <td>3 %</td>\n                                    <td>\n                                        <input type="text" name="afterTax" value="0"></input>\n                                        <span>%</span>\n                                    </td>\n                                </tr>\n                            </tbody>\n                        </table>\n                        <!-- Fix for A8 - CSRF -->\n                        <!--\n                        <input type="hidden" name="_csrf" value=""></input>\n                        -->\n                        <button type="submit" class="btn btn-default">Submit</button>\n\n                    </form>\n                </div>\n            </div>\n\n        </div>\n        <!-- /.row -->\n    </div>\n</div>\n\n<div class="row">\n    <div class="col-lg-12">\n\n        <div class="panel panel-default">\n            <div class="panel-heading">\n                <strong>Reminder:</strong>\n            </div>\n            <div class="panel-body">\n\n                <p>All transactions are subject to plan provisions.</p>\n                <a name="Instructions"></a>\n                <p>\n                    <strong>Instructions:</strong>\n                </p>\n                <ol class="normalText">\n                    <li>Choose a new payroll contribution.</li>\n                    <li>Click the Submit button.</li>\n                </ol>\n                <p>\n                    <strong>Need Help?</strong>\n                </p>\n                <p>If you think you made a mistake or you need more information about this transaction, contact the Retirement Service Center\n                    <br>at\n                    <span style="white-space:nowrap;">1-888-888-8888</span>.</p>\n            </div>\n        </div>\n\n    </div>\n</div>\n\n\n\n        </div>\n        <!-- /#page-wrapper -->\n    </div>\n    <!-- /#wrapper -->\n\n    <!-- Bootstrap core JavaScript -->\n    <script src="/vendor/jquery.min.js"></script>\n    <script src="/vendor/bootstrap/bootstrap.js"></script>\n    <script src="/vendor/bootstrap/bootstrap-tour.js"></script>\n\n    <!-- Page Specific Plugins -->\n    <script src="/vendor/chart/raphael-min.js"></script>\n    <script src="/vendor/chart/morris-0.4.3.min.js"></script>\n\n    <script src="/js/chart/chart-data-morris.js"></script>\n\n    <!-- tour steps related js -->\n    <script src="/js/tour/redirects-steps.js"></script>\n\n    <!-- Load environmental scripts such as live reload -->\n    \n    <script>document.write("<script src='http://" + (location.host || "localhost").split(":")[0] + ":35729/livereload.js'></" + "script>");</script>\n    \n\n</body>\n\n</html>`,
+    expected: /Contribution election updated successfully/i,
+    operator: 'match'
+  }
+
+test at security/v02_nosql_injection.test.mjs:6:1
+✖ V-02: ін'єкція в threshold не повертає розподіл інших працівників (145.610715ms)
+  AssertionError [ERR_ASSERTION]: у відповіді є дані іншого працівника
+      at TestContext.<anonymous> (file:///tests/security/v02_nosql_injection.test.mjs:10:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: `<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="">\n    <meta name="author" content="">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href="/vendor/bootstrap/bootstrap.css" rel="stylesheet">\n\n    <!-- Add custom CSS here -->\n    <link href="/vendor/theme/sb-admin.css" rel="stylesheet">\n    <link rel="stylesheet" href="/vendor/theme/font-awesome/css/font-awesome.min.css">\n    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap-tour.css">\n    <!--[if lt IE 9]><script src="/vendor/html5shiv.js"><![endif]-->\n</head>\n\n<body>\n\n    <div id="wrapper">\n\n        <!-- Sidebar -->\n        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class="navbar-header">\n                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">\n                    <span class="sr-only">Toggle navigation</span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                </button>\n                <a class="navbar-brand" href="/dashboard">\n                    <span style="font-size: x-large">\n                        <span class="fa fa-bullseye"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style="font-size: medium">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class="collapse navbar-collapse navbar-ex1-collapse">\n                <!--  side nav -->\n                <ul class="nav navbar-nav side-nav">\n                    \n                    <li><a id="dashboard-menu-link" href="/"><i class="fa fa-dashboard"></i> Dashboard</a>\n                    </li>\n                    <li><a id="contributions-menu-link" href="/contributions"><i class="fa fa-bar-chart-o"></i> Contributions</a>\n                    </li>\n                    <li><a id="allocations-menu-link" href="/allocations/2"><i class="fa fa-table"></i> Allocations</a>\n                    </li>\n                    <li><a id="memos-menu-link" href="/memos"><i class="fa fa-table"></i> Memos</a>\n                    </li>\n                    <li><a id="profile-menu-link" href="/profile"><i class="fa fa-user"></i> Profile</a>\n                    </li>\n                    <li><a id="learn-menu-link" target="_blank" href="/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras"><i class="fa fa-edit"></i> Learning Resources</a>\n                    </li>\n                    <li><a id="research-menu-link" href="/research"><i class="fa fa-table"></i> Research</a>\n                    </li>\n                    \n                    <li><a id="logout-menu-link" href="/logout"><i class="fa fa-power-off"></i> Logout</a>\n                    </li>\n                </ul>\n\n                <!-- top nav -->\n                <ul class="nav navbar-nav navbar-right navbar-user">\n\n                    <li class="dropdown user-dropdown">\n                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i>   <b class="caret"></b></a>\n                        <ul class="dropdown-menu">\n                            \n                            <li><a href="/profile"><i class="fa fa-user"></i> Profile</a>\n                            </li>\n                            <li class="divider"></li>\n                            \n                            <li><a href="/logout"><i class="fa fa-power-off"></i> Log Out</a>\n                            </li>\n                        </ul>\n                    </li>\n                </ul>\n            </div>\n            <!-- /.navbar-collapse -->\n        </nav>\n\n        <div id="page-wrapper">\n\n            <div class="row">\n                <div class="col-lg-12">\n                    <!-- <h1> <small>Allocations</small></h1> -->\n                    <ol class="breadcrumb">\n                        <li class="active"><i class="fa"></i> Allocations</li>\n                    </ol>\n                </div>\n            </div>\n            <!-- /.row -->\n\n            \n\n<div class="row">\n    <div class="col-lg-12">\n\n        <div class="panel panel-default">\n            <div class="panel-heading">\n                <h3 class="panel-title">\n                    Filter Assets based on Stock Performance\n                </h3>\n            </div>\n\n            <div class="panel-body">\n\n                <form action="/allocations/2" method="get" role="search">\n                    <div class="form-group">\n                        <!--Fix for A1 - 2 NoSQL Injection - Provide validation for input.\n                        Adhering to defence in depth, on the front-end mostly for UX.\n                        The attacker, or user should not be able to enter anything other than 0-99.              \n                        Also implement fix in allocations-dao.js-->\n                        <!--<input type="number" min="0" max="99" class="form-control" placeholder="Stocks Threshold" name="threshold" />-->\n                        <input type="text" class="form-control" placeholder="Stocks Threshold" name="threshold" />\n                        <p class="help-block">Using above threshold value, it will return all assets allocation above the specified stocks percentage number.</p>\n                    </div>\n\n                    <button type="submit" class="btn btn-primary">Submit</button>\n                </form>\n\n            </div>\n        </div>\n\n        \n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <strong>Asset Allocations for Node Goat Admin</strong>\n            </div>\n            <div class="panel-body">\n                <p>Domestic Stocks :\n                    <strong>7 %</strong>\n                </p>\n                <p>Funds:\n                    <strong>6 %</strong>\n                </p>\n                <p>Bonds:\n                    <strong>87 %</strong>\n                </p>\n            </div>\n        </div>\n        \n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <strong>Asset Allocations for John Doe</strong>\n            </div>\n            <div class="panel-body">\n                <p>Domestic Stocks :\n                    <strong>29 %</strong>\n                </p>\n                <p>Funds:\n                    <strong>4 %</strong>\n                </p>\n                <p>Bonds:\n                    <strong>67 %</strong>\n                </p>\n            </div>\n        </div>\n        \n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <strong>Asset Allocations for Will Smith</strong>\n            </div>\n            <div class="panel-body">\n                <p>Domestic Stocks :\n                    <strong>20 %</strong>\n                </p>\n                <p>Funds:\n                    <strong>7 %</strong>\n                </p>\n                <p>Bonds:\n                    <strong>73 %</strong>\n                </p>\n            </div>\n        </div>\n        \n\n    </div>\n</div>\n\n\n        </div>\n        <!-- /#page-wrapper -->\n    </div>\n    <!-- /#wrapper -->\n\n    <!-- Bootstrap core JavaScript -->\n    <script src="/vendor/jquery.min.js"></script>\n    <script src="/vendor/bootstrap/bootstrap.js"></script>\n    <script src="/vendor/bootstrap/bootstrap-tour.js"></script>\n\n    <!-- Page Specific Plugins -->\n    <script src="/vendor/chart/raphael-min.js"></script>\n    <script src="/vendor/chart/morris-0.4.3.min.js"></script>\n\n    <script src="/js/chart/chart-data-morris.js"></script>\n\n    <!-- tour steps related js -->\n    <script src="/js/tour/redirects-steps.js"></script>\n\n    <!-- Load environmental scripts such as live reload -->\n    \n    <script>document.write("<script src='http://" + (location.host || "localhost").split(":")[0] + ":35729/livereload.js'></" + "script>");</script>\n    \n\n</body>\n\n</html>`,
+    expected: /Smith/,
+    operator: 'doesNotMatch'
+  }
+
+test at security/v02_nosql_injection.test.mjs:14:1
+✖ V-02: вираз, що зациклює $where, відхиляється швидко (немає DoS) (1284.959044ms)
+  AssertionError [ERR_ASSERTION]: сервер виконав sleep() у MongoDB
+      at TestContext.<anonymous> (file:///tests/security/v02_nosql_injection.test.mjs:20:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at security/v03_idor_allocations.test.mjs:6:1
+✖ V-03: працівник не бачить розподіл активів іншого працівника (98.690159ms)
+  AssertionError [ERR_ASSERTION]: відображено чужий розподіл активів
+      at TestContext.<anonymous> (file:///tests/security/v03_idor_allocations.test.mjs:9:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: `<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <meta name="description" content="">\n    <meta name="author" content="">\n\n    <title>OWASP Node.js Goat Project</title>\n\n    <!-- Bootstrap core CSS -->\n    <link href="/vendor/bootstrap/bootstrap.css" rel="stylesheet">\n\n    <!-- Add custom CSS here -->\n    <link href="/vendor/theme/sb-admin.css" rel="stylesheet">\n    <link rel="stylesheet" href="/vendor/theme/font-awesome/css/font-awesome.min.css">\n    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap-tour.css">\n    <!--[if lt IE 9]><script src="/vendor/html5shiv.js"><![endif]-->\n</head>\n\n<body>\n\n    <div id="wrapper">\n\n        <!-- Sidebar -->\n        <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">\n            <!-- Brand and toggle get grouped for better mobile display -->\n            <div class="navbar-header">\n                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">\n                    <span class="sr-only">Toggle navigation</span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                    <span class="icon-bar"></span>\n                </button>\n                <a class="navbar-brand" href="/dashboard">\n                    <span style="font-size: x-large">\n                        <span class="fa fa-bullseye"></span>Retire<b>Easy</b>\n                    </span>\n                    <span style="font-size: medium">Employee Retirement Savings Management</span>\n                </a>\n            </div>\n\n            <!--  Nav Links-->\n            <div class="collapse navbar-collapse navbar-ex1-collapse">\n                <!--  side nav -->\n                <ul class="nav navbar-nav side-nav">\n                    \n                    <li><a id="dashboard-menu-link" href="/"><i class="fa fa-dashboard"></i> Dashboard</a>\n                    </li>\n                    <li><a id="contributions-menu-link" href="/contributions"><i class="fa fa-bar-chart-o"></i> Contributions</a>\n                    </li>\n                    <li><a id="allocations-menu-link" href="/allocations/3"><i class="fa fa-table"></i> Allocations</a>\n                    </li>\n                    <li><a id="memos-menu-link" href="/memos"><i class="fa fa-table"></i> Memos</a>\n                    </li>\n                    <li><a id="profile-menu-link" href="/profile"><i class="fa fa-user"></i> Profile</a>\n                    </li>\n                    <li><a id="learn-menu-link" target="_blank" href="/learn?url=https://www.khanacademy.org/economics-finance-domain/core-finance/investment-vehicles-tutorial/ira-401ks/v/traditional-iras"><i class="fa fa-edit"></i> Learning Resources</a>\n                    </li>\n                    <li><a id="research-menu-link" href="/research"><i class="fa fa-table"></i> Research</a>\n                    </li>\n                    \n                    <li><a id="logout-menu-link" href="/logout"><i class="fa fa-power-off"></i> Logout</a>\n                    </li>\n                </ul>\n\n                <!-- top nav -->\n                <ul class="nav navbar-nav navbar-right navbar-user">\n\n                    <li class="dropdown user-dropdown">\n                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i>   <b class="caret"></b></a>\n                        <ul class="dropdown-menu">\n                            \n                            <li><a href="/profile"><i class="fa fa-user"></i> Profile</a>\n                            </li>\n                            <li class="divider"></li>\n                            \n                            <li><a href="/logout"><i class="fa fa-power-off"></i> Log Out</a>\n                            </li>\n                        </ul>\n                    </li>\n                </ul>\n            </div>\n            <!-- /.navbar-collapse -->\n        </nav>\n\n        <div id="page-wrapper">\n\n            <div class="row">\n                <div class="col-lg-12">\n                    <!-- <h1> <small>Allocations</small></h1> -->\n                    <ol class="breadcrumb">\n                        <li class="active"><i class="fa"></i> Allocations</li>\n                    </ol>\n                </div>\n            </div>\n            <!-- /.row -->\n\n            \n\n<div class="row">\n    <div class="col-lg-12">\n\n        <div class="panel panel-default">\n            <div class="panel-heading">\n                <h3 class="panel-title">\n                    Filter Assets based on Stock Performance\n                </h3>\n            </div>\n\n            <div class="panel-body">\n\n                <form action="/allocations/3" method="get" role="search">\n                    <div class="form-group">\n                        <!--Fix for A1 - 2 NoSQL Injection - Provide validation for input.\n                        Adhering to defence in depth, on the front-end mostly for UX.\n                        The attacker, or user should not be able to enter anything other than 0-99.              \n                        Also implement fix in allocations-dao.js-->\n                        <!--<input type="number" min="0" max="99" class="form-control" placeholder="Stocks Threshold" name="threshold" />-->\n                        <input type="text" class="form-control" placeholder="Stocks Threshold" name="threshold" />\n                        <p class="help-block">Using above threshold value, it will return all assets allocation above the specified stocks percentage number.</p>\n                    </div>\n\n                    <button type="submit" class="btn btn-primary">Submit</button>\n                </form>\n\n            </div>\n        </div>\n\n        \n        <div class="panel panel-info">\n            <div class="panel-heading">\n                <strong>Asset Allocations for Will Smith</strong>\n            </div>\n            <div class="panel-body">\n                <p>Domestic Stocks :\n                    <strong>20 %</strong>\n                </p>\n                <p>Funds:\n                    <strong>7 %</strong>\n                </p>\n                <p>Bonds:\n                    <strong>73 %</strong>\n                </p>\n            </div>\n        </div>\n        \n\n    </div>\n</div>\n\n\n        </div>\n        <!-- /#page-wrapper -->\n    </div>\n    <!-- /#wrapper -->\n\n    <!-- Bootstrap core JavaScript -->\n    <script src="/vendor/jquery.min.js"></script>\n    <script src="/vendor/bootstrap/bootstrap.js"></script>\n    <script src="/vendor/bootstrap/bootstrap-tour.js"></script>\n\n    <!-- Page Specific Plugins -->\n    <script src="/vendor/chart/raphael-min.js"></script>\n    <script src="/vendor/chart/morris-0.4.3.min.js"></script>\n\n    <script src="/js/chart/chart-data-morris.js"></script>\n\n    <!-- tour steps related js -->\n    <script src="/js/tour/redirects-steps.js"></script>\n\n    <!-- Load environmental scripts such as live reload -->\n    \n    <script>document.write("<script src='http://" + (location.host || "localhost").split(":")[0] + ":35729/livereload.js'></" + "script>");</script>\n    \n\n</body>\n\n</html>`,
+    expected: /Smith/,
+    operator: 'doesNotMatch'
+  }
+
+test at security/v04_benefits_access.test.mjs:6:1
+✖ V-04: звичайний працівник не відкриває сторінку адміністратора (103.816169ms)
+  AssertionError [ERR_ASSERTION]: сторінку /benefits віддано звичайному користувачу
+      at TestContext.<anonymous> (file:///tests/security/v04_benefits_access.test.mjs:9:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 200,
+    operator: 'notStrictEqual'
+  }
+
+test at security/v04_benefits_access.test.mjs:13:1
+✖ V-04: звичайний працівник не змінює дату виплат іншого працівника (114.941112ms)
+  AssertionError [ERR_ASSERTION]: дату виплат змінено без прав адміністратора
+  + actual - expected
+  
+  + '2099-12-31'
+  - '2025-11-30'
+       ^
+      at TestContext.<anonymous> (file:///tests/security/v04_benefits_access.test.mjs:19:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '2099-12-31',
+    expected: '2025-11-30',
+    operator: 'strictEqual'
+  }
+
+test at security/v05_stored_xss_profile.test.mjs:8:1
+✖ V-05: розмітка з імені не потрапляє в сторінки неекранованою (189.399854ms)
+  AssertionError [ERR_ASSERTION]: ім'я виведено без екранування на /dashboard
+      at TestContext.<anonymous> (file:///tests/security/v05_stored_xss_profile.test.mjs:14:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at security/v06_memos_markdown_xss.test.mjs:14:1
+✖ V-06: нотатки не містять посилань з небезпечними схемами (273.989909ms)
+  AssertionError [ERR_ASSERTION]: знайдено небезпечні посилання: data:text/html;base64,phnjcmlwdd5yz3jwmdzjkck8l3njcmlwdd4= | javascript:this;rgrv06b() | javascript:this;rgrv06a()
+  + actual - expected
+  
+  + [
+  +   'data:text/html;base64,phnjcmlwdd5yz3jwmdzjkck8l3njcmlwdd4=',
+  +   'javascript:this;rgrv06b()',
+  +   'javascript:this;rgrv06a()'
+  + ]
+  - []
+      at TestContext.<anonymous> (file:///tests/security/v06_memos_markdown_xss.test.mjs:20:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'data:text/html;base64,phnjcmlwdd5yz3jwmdzjkck8l3njcmlwdd4=', 'javascript:this;rgrv06b()', 'javascript:this;rgrv06a()' ],
+    expected: [],
+    operator: 'deepStrictEqual'
+  }
+
+test at security/v07_ssrf_research.test.mjs:6:1
+✖ V-07: сервер не звертається до адреси, заданої користувачем (72.990112ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async TestContext.<anonymous> (file:///tests/security/v07_ssrf_research.test.mjs:8:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.<anonymous> (node:internal/deps/undici/undici:6436:28)
+        at Socket.emit (node:events:536:35)
+        at endReadableNT (node:internal/streams/readable:1698:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 48746, remoteAddress: '127.0.0.1', remotePort: 4000, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 501, bytesRead: 7566 }
+    }
+  }
+
+test at security/v07_ssrf_research.test.mjs:12:1
+✖ V-07: некоректний символ акції відхиляється (7.199229ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async loggedIn (file:///tests/security/lib.mjs:89:15)
+      at async TestContext.<anonymous> (file:///tests/security/v07_ssrf_research.test.mjs:13:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+test at security/v08_session_fixation.test.mjs:6:1
+✖ V-08: ідентифікатор сесії змінюється після входу, старий недійсний (29.599713ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async TestContext.<anonymous> (file:///tests/security/v08_session_fixation.test.mjs:8:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+test at security/v08_session_fixation.test.mjs:23:1
+✖ V-08: cookie сесії має атрибути HttpOnly і SameSite (4.862855ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async TestContext.<anonymous> (file:///tests/security/v08_session_fixation.test.mjs:25:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+test at security/v09_credentials.test.mjs:9:1
+✖ V-09: пароль нового користувача зберігається як bcrypt-геш (30.1963ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async TestContext.<anonymous> (file:///tests/security/v09_credentials.test.mjs:12:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+test at security/v09_credentials.test.mjs:19:1
+✖ V-09: паролі засіяних користувачів у БД не зберігаються відкритим текстом (40.834112ms)
+  AssertionError [ERR_ASSERTION]: користувач admin
+      at TestContext.<anonymous> (file:///tests/security/v09_credentials.test.mjs:21:34)
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Admin_123',
+    expected: /^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/,
+    operator: 'match'
+  }
+
+test at security/v09_credentials.test.mjs:24:1
+✖ V-09: повідомлення про помилку входу однакове для неіснуючого логіна й хибного пароля (2.122859ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async TestContext.<anonymous> (file:///tests/security/v09_credentials.test.mjs:25:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+test at security/v09_credentials.test.mjs:32:1
+✖ V-09: вхід із правильним паролем працює (функціональна перевірка) (2.407659ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async TestContext.<anonymous> (file:///tests/security/v09_credentials.test.mjs:33:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+test at security/v10_open_redirect.test.mjs:6:1
+✖ V-10: /learn не перенаправляє на сторонній домен (29.852069ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async loggedIn (file:///tests/security/lib.mjs:89:15)
+      at async TestContext.<anonymous> (file:///tests/security/v10_open_redirect.test.mjs:7:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+test at security/v10_open_redirect.test.mjs:15:1
+✖ V-10: дозволений навчальний ресурс і далі відкривається (функціональна перевірка) (4.805217ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async Client.login (file:///tests/security/lib.mjs:71:21)
+      at async loggedIn (file:///tests/security/lib.mjs:89:15)
+      at async TestContext.<anonymous> (file:///tests/security/v10_open_redirect.test.mjs:16:15)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+test at security/v11_redos_profile.test.mjs:6:1
+✖ V-11: перевірка bankRouting не блокує сервер на спеціально підібраному рядку (37.842938ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async TestContext.<anonymous> (file:///tests/security/v11_redos_profile.test.mjs:8:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }
+
+test at security/v11_redos_profile.test.mjs:17:1
+✖ V-11: коректний bankRouting приймається (функціональна перевірка) (3.749418ms)
+  TypeError [Error]: fetch failed
+      at node:internal/deps/undici/undici:14976:13
+      at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+      at async Client.request (file:///tests/security/lib.mjs:55:21)
+      at async Client.post (file:///tests/security/lib.mjs:65:22)
+      at async TestContext.<anonymous> (file:///tests/security/v11_redos_profile.test.mjs:19:5)
+      at async Test.run (node:internal/test_runner/test:797:9)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:526:7) {
+    [cause]: Error: connect ECONNREFUSED 127.0.0.1:4000
+        at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16) {
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 4000
+    }
+  }

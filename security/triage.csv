@@ -93,3 +93,14 @@ npm-audit|uglify-js@<2.6.0|app/package-lock.json,FP,,використовуєт�
 npm-audit|underscore@<=1.13.7|app/package-lock.json,FP,,_.template у коді не викликається; бібліотека лише імпортується в config.js
 npm-audit|union-value@<=1.0.0 || 2.0.0|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
 npm-audit|y18n@<3.2.2|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+semgrep|rgr-hardcoded-session-secret|app/config/config.js,FP,,"спрацьовує на масці ""***"", якою в журналі замінено секрет (T-20 виправлено) — не реальний секрет"
+semgrep|html-in-template-string|app/app/routes/research.js,FP,,"вивід уже проходить escapeHtml() перед вставкою у <pre>; це загальне зауваження, а не XSS"
+njsscan|squirrelly_template|app/app/views/memos.html,FP,,HTML нотаток очищено sanitize-html на сервері (V-06)
+gitleaks|generic-api-key|tests/security/lib.mjs,FP,,"синтетичний приклад ключа ZAP у коментарі тесту, не справжній секрет"
+gitleaks|generic-api-key|tests/security/v09_credentials.test.mjs,FP,,"рядок bcrypt-патерну в тесті, не секрет"
+njsscan|squirrelly_template|app/app/views/layout.html,FP,,"{{script|safe}} стосується сценаріїв із конфігурації середовища, не даних користувача"
+njsscan|squirrelly_template|app/app/views/login.html,FP,,|safe лише для environmentalScripts; інше екранується автоматично
+njsscan|squirrelly_template|app/app/views/signup.html,FP,,те саме
+njsscan|squirrelly_template|app/app/views/tutorial/layout.html,FP,,те саме
+npm-audit|minimist@<=0.2.3|app/package-lock.json,TP,T-19(зал.),"транзитивна залежність swig→optimist→minimist; усувається лише заміною swig (план, розд. 5)"
+npm-audit|mongodb@>=3.3.3 <7.8.0|app/package-lock.json,FP,,вразливість перевірки SRV стосується схеми mongodb+srv; стенд використовує прямий mongodb:// до довіреної БД

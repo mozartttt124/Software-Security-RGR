@@ -1,0 +1,14 @@
+V-10. Відкрите перенаправлення (GET /learn)
+Ціль: http://127.0.0.1:4000 (власний ізольований стенд)
+Час: 2026-12-10T15:08:14.819Z
+
+Запит:
+GET /learn?url=https%3A%2F%2Fevil.example%2Flogin HTTP/1.1
+Host: 127.0.0.1:4000
+Cookie: connect.sid=s%3A_gKSFn…
+
+Відповідь:
+HTTP/1.1 302
+location: https://evil.example/login
+
+Found. Redirecting to https://evil.example/login

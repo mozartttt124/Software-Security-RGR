@@ -1,0 +1,42 @@
+[
+ {
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 75,
+  "EndLine": 75,
+  "StartColumn": 29,
+  "EndColumn": 55,
+  "Match": "password = \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "tests/security/lib.mjs",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 3.5216405,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "RuleID": "generic-api-key",
+  "Fingerprint": "tests/security/lib.mjs:generic-api-key:75"
+ },
+ {
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 11,
+  "EndLine": 11,
+  "StartColumn": 12,
+  "EndColumn": 38,
+  "Match": "password = \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "tests/security/v09_credentials.test.mjs",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 3.5216405,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "RuleID": "generic-api-key",
+  "Fingerprint": "tests/security/v09_credentials.test.mjs:generic-api-key:11"
+ }
+]

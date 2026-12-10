@@ -24,7 +24,10 @@ test("V-09: паролі засіяних користувачів у БД не 
 test("V-09: повідомлення про помилку входу однакове для неіснуючого логіна й хибного пароля", async () => {
     const a = await new Client().login({ userName: uniqueName("nouser"), password: "x" });
     const b = await new Client().login({ userName: USERS.user1.userName, password: "wrong-password" });
-    const msg = html => (/<div class="alert alert-danger[^>]*>([\s\S]*?)<\/div>/.exec(html) || [])[1]?.trim();
+    const msg = html => {
+        const block = (/<div class="alert[^"]*alert-danger[^"]*">([\s\S]*?)<\/div>/.exec(html) || [])[1] || "";
+        return block.replace(/<button[\s\S]*?<\/button>/g, "").trim();
+    };
     assert.ok(msg(a.body), "немає повідомлення про помилку");
     assert.equal(msg(a.body), msg(b.body), "повідомлення розрізняються — можна перелічити логіни");
 });
