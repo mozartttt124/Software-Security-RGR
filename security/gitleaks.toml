@@ -6,7 +6,12 @@ title = "rgr-nodegoat gitleaks config"
 useDefault = true
 
 [allowlist]
-description = "службові каталоги"
+description = "службові каталоги та синтетичні тестові значення"
+regexTargets = ["match"]
+regexes = [
+  '''Rgr_Test_2026x''',               # синтетичний тестовий пароль у регресійних тестах
+  '''\$2[aby]\$\\d\{2\}\$''',          # фрагмент bcrypt-патерну у тесті V-09
+]
 paths = [
   '''(^|/)node_modules/''',
   '''^\.tools/''',
