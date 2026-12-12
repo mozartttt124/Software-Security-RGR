@@ -30,6 +30,7 @@
 | `docs/threat-model/` | модель загроз (етап 1): DFD, STRIDE, CVSS, реєстр ризиків, дерево атак |
 | `security/` | власні правила Semgrep, скрипти прогону, зведення звітів (`summarize.py`), `gate.py`, тріаж, конфігурація gitleaks |
 | `tests/security/` | регресійні тести безпеки (`node --test`): V-01…V-11 і перевірка посилення конфігурації (H-01) |
+| `tests/evidence/` | скрипт збирання доказів експлуатованості (`collect.mjs`) |
 | `evidence/` | докази експлуатованості (сирі запити/відповіді, знімки екрана), звіти тестів до/після |
 | `reports/before`, `reports/after` | зведені звіти інструментів до та після виправлень |
 | `.github/workflows/security.yml` | конвеєр SAST + SCA + секрети з quality gate |

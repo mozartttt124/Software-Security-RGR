@@ -3,3 +3,5 @@ node_modules/
 *.log
 /run/
 .tools/
+__pycache__/
+*.pyc
