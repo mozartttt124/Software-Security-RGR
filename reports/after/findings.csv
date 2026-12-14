@@ -4,7 +4,7 @@ semgrep,html-in-template-string,app/app/routes/research.js,39,warning,CWE-116,FP
 semgrep,rgr-hardcoded-session-secret,app/config/config.js,12,warning,CWE-798,FP,,semgrep|rgr-hardcoded-session-secret|app/config/config.js
 semgrep,express-check-csurf-middleware-usage,app/server.js,15,info,CWE-352,TP,T-12,semgrep|express-check-csurf-middleware-usage|app/server.js
 semgrep,express-cookie-session-no-domain,app/server.js,75,warning,CWE-522,FP,,semgrep|express-cookie-session-no-domain|app/server.js
-semgrep,express-cookie-session-no-expires,app/server.js,75,warning,CWE-522,TP,T-16*,semgrep|express-cookie-session-no-expires|app/server.js
+semgrep,express-cookie-session-no-expires,app/server.js,75,warning,CWE-522,FP,,semgrep|express-cookie-session-no-expires|app/server.js
 semgrep,express-cookie-session-no-path,app/server.js,75,warning,CWE-522,FP,,semgrep|express-cookie-session-no-path|app/server.js
 semgrep,express-cookie-session-no-secure,app/server.js,75,warning,CWE-522,TP,T-13,semgrep|express-cookie-session-no-secure|app/server.js
 njsscan,cookie_session_no_domain,app/server.js,75,info,CWE-522,FP,,njsscan|cookie_session_no_domain|app/server.js
@@ -29,13 +29,9 @@ njsscan,squirrelly_template,app/app/views/signup.html,126,error,CWE-79,FP,,njssc
 njsscan,squirrelly_template,app/app/views/tutorial/layout.html,96,error,CWE-79,FP,,njsscan|squirrelly_template|app/app/views/tutorial/layout.html
 npm-audit,minimist@<=0.2.3,app/package-lock.json,0,critical,CWE-1321,TP,T-19(зал.),npm-audit|minimist@<=0.2.3|app/package-lock.json
 npm-audit,mongodb@>=3.3.3 <7.8.0,app/package-lock.json,0,critical,CWE-180,FP,,npm-audit|mongodb@>=3.3.3 <7.8.0|app/package-lock.json
-npm-audit,optimist@>=0.6.0,app/package-lock.json,0,critical,,FP,T-19,npm-audit|optimist@>=0.6.0|app/package-lock.json
-npm-audit,swig@*,app/package-lock.json,0,critical,CWE-22,FP,,npm-audit|swig@*|app/package-lock.json
-npm-audit,uglify-js@<2.6.0,app/package-lock.json,0,high,CWE-1333,FP,,npm-audit|uglify-js@<2.6.0|app/package-lock.json
-gitleaks-files,generic-api-key,tests/security/lib.mjs,75,high,CWE-798,FP,,gitleaks|generic-api-key|tests/security/lib.mjs
-gitleaks-files,generic-api-key,tests/security/v09_credentials.test.mjs,11,high,CWE-798,FP,,gitleaks|generic-api-key|tests/security/v09_credentials.test.mjs
-gitleaks-history,generic-api-key,tests/security/lib.mjs,75,high,CWE-798,FP,,gitleaks|generic-api-key|tests/security/lib.mjs
-gitleaks-history,generic-api-key,tests/security/v09_credentials.test.mjs,11,high,CWE-798,FP,,gitleaks|generic-api-key|tests/security/v09_credentials.test.mjs
+npm-audit,optimist@>=0.6.0,app/package-lock.json,0,critical,,TP,T-19(зал.),npm-audit|optimist@>=0.6.0|app/package-lock.json
+npm-audit,swig@*,app/package-lock.json,0,critical,CWE-22,TP,T-19(зал.),npm-audit|swig@*|app/package-lock.json
+npm-audit,uglify-js@<2.6.0,app/package-lock.json,0,high,CWE-1333,TP,T-19(зал.),npm-audit|uglify-js@<2.6.0|app/package-lock.json
 gitleaks-history,private-key,app/artifacts/cert/server.key,1,high,CWE-798,TP,T-20,gitleaks|private-key|app/artifacts/cert/server.key
 gitleaks-history,generic-api-key,app/config/env/development.js,6,high,CWE-798,TP,T-20,gitleaks|generic-api-key|app/config/env/development.js
 gitleaks-history,generic-api-key,app/config/env/test.js,6,high,CWE-798,TP,T-20,gitleaks|generic-api-key|app/config/env/test.js
