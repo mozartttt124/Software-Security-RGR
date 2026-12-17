@@ -1,0 +1,16 @@
+V-03. IDOR: перегляд чужого розподілу активів (GET /allocations/:userId)
+Ціль: http://127.0.0.1:4000 (власний ізольований стенд)
+Час: 2026-12-10T15:08:13.870Z
+
+Сесія належить user1 (id=2); у URL — id=3 (user2).
+
+Запит:
+GET /allocations/3 HTTP/1.1
+Host: 127.0.0.1:4000
+Cookie: connect.sid=s%3A8Z6-Y9…
+
+Відповідь:
+HTTP/1.1 200
+
+Asset Allocations for Will Smith
+Domestic Stocks : <strong>36 %

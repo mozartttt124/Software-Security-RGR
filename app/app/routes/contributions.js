@@ -27,18 +27,16 @@ function ContributionsHandler(db) {
 
     this.handleContributionsUpdate = (req, res, next) => {
 
-        /*jslint evil: true */
-        // Insecure use of eval() to parse inputs
-        const preTax = eval(req.body.preTax);
-        const afterTax = eval(req.body.afterTax);
-        const roth = eval(req.body.roth);
+        // Fix V-01 (CWE-95): eval() прибрано. Значення внеску — ціле число 0–99,
+        // передане рядком із 1–2 цифр; усе інше (зокрема вирази JavaScript) дає NaN
+        // і відхиляється валідацією нижче.
+        const parsePercent = (value) =>
+            (typeof value === "string" && /^\d{1,2}$/.test(value.trim())) ? parseInt(value, 10) : NaN;
 
-        /*
-        //Fix for A1 -1 SSJS Injection attacks - uses alternate method to eval
-        const preTax = parseInt(req.body.preTax);
-        const afterTax = parseInt(req.body.afterTax);
-        const roth = parseInt(req.body.roth);
-        */
+        const preTax = parsePercent(req.body.preTax);
+        const afterTax = parsePercent(req.body.afterTax);
+        const roth = parsePercent(req.body.roth);
+
         const {
             userId
         } = req.session;

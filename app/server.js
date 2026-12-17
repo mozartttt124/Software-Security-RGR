@@ -7,11 +7,11 @@ const session = require("express-session");
 // const csrf = require('csurf');
 const consolidate = require("consolidate"); // Templating library adapter for Express
 const swig = require("swig");
-// const helmet = require("helmet");
+const helmet = require("helmet");
 const MongoClient = require("mongodb").MongoClient; // Driver for connecting to MongoDB
 const http = require("http");
-const marked = require("marked");
-//const nosniff = require('dont-sniff-mimetype');
+const { marked } = require("marked");
+const sanitizeHtml = require("sanitize-html");
 const app = express(); // Web framework to handle routing requests
 const routes = require("./app/routes");
 const { port, db, cookieSecret } = require("./config/config"); // Application config properties
@@ -27,42 +27,37 @@ const httpsOptions = {
 };
 */
 
-MongoClient.connect(db, (err, db) => {
+MongoClient.connect(db, { useNewUrlParser: true, useUnifiedTopology: true }, (err, client) => {
     if (err) {
         console.log("Error: DB: connect");
         console.log(err);
         process.exit(1);
     }
+    // Драйвер MongoDB 3.x передає клієнт, а не базу даних (оновлення T-19).
+    const db = client.db();
     console.log(`Connected to the database`);
 
-    /*
-    // Fix for A5 - Security MisConfig
-    // TODO: Review the rest of helmet options, like "xssFilter"
-    // Remove default x-powered-by response header
+    // Fix T-18 (CWE-200, CWE-693): прибрано X-Powered-By; helmet додає
+    // X-Content-Type-Options, X-Frame-Options, Referrer-Policy та CSP.
     app.disable("x-powered-by");
-
-    // Prevent opening page in frame or iframe to protect from clickjacking
-    app.use(helmet.frameguard()); //xframe deprecated
-
-    // Prevents browser from caching and storing page
-    app.use(helmet.noCache());
-
-    // Allow loading resources only from white-listed domains
-    app.use(helmet.contentSecurityPolicy()); //csp deprecated
-
-    // Allow communication only on HTTPS
-    app.use(helmet.hsts());
-
-    // TODO: Add another vuln: https://github.com/helmetjs/helmet/issues/26
-    // Enable XSS filter in IE (On by default)
-    // app.use(helmet.iexss());
-    // Now it should be used in hit way, but the README alerts that could be
-    // dangerous, like specified in the issue.
-    // app.use(helmet.xssFilter({ setOnOldIE: true }));
-
-    // Forces browser to only use the Content-Type set in the response header instead of sniffing or guessing it
-    app.use(nosniff());
-    */
+    app.use(helmet({
+        contentSecurityPolicy: {
+            useDefaults: false,
+            directives: {
+                defaultSrc: ["'self'"],
+                scriptSrc: ["'self'"],
+                styleSrc: ["'self'", "'unsafe-inline'"],
+                imgSrc: ["'self'", "data:"],
+                fontSrc: ["'self'"],
+                objectSrc: ["'none'"],
+                baseUri: ["'self'"],
+                formAction: ["'self'"],
+                frameAncestors: ["'none'"]
+            }
+        },
+        crossOriginEmbedderPolicy: false,
+        hsts: process.env.COOKIE_SECURE === "1"
+    }));
 
     // Adding/ remove HTTP Headers for security
     app.use(favicon(__dirname + "/app/assets/favicon.ico"));
@@ -75,30 +70,20 @@ MongoClient.connect(db, (err, db) => {
     }));
 
     // Enable session management using express middleware
+    // Fix V-08 (CWE-384, CWE-1004, CWE-1275): нестандартна назва cookie, HttpOnly,
+    // SameSite=Lax, обмежений строк життя; Secure — коли застосунок працює за TLS.
     app.use(session({
-        // genid: (req) => {
-        //    return genuuid() // use UUIDs for session IDs
-        //},
+        name: "sessionId",
         secret: cookieSecret,
-        // Both mandatory in Express v4
         saveUninitialized: true,
-        resave: true
-        /*
-        // Fix for A5 - Security MisConfig
-        // Use generic cookie name
-        key: "sessionId",
-        */
-
-        /*
-        // Fix for A3 - XSS
-        // TODO: Add "maxAge"
+        resave: false,
+        rolling: true,
         cookie: {
-            httpOnly: true
-            // Remember to start an HTTPS server to get this working
-            // secure: true
+            httpOnly: true,
+            sameSite: "lax",
+            maxAge: 30 * 60 * 1000,
+            secure: process.env.COOKIE_SECURE === "1"
         }
-        */
-
     }));
 
     /*
@@ -121,24 +106,26 @@ MongoClient.connect(db, (err, db) => {
     app.use(express.static(`${__dirname}/app/assets`));
 
 
-    // Initializing marked library
-    // Fix for A9 - Insecure Dependencies
-    marked.setOptions({
-        sanitize: true
+    // Fix V-06 (CWE-79, A06): marked 0.3.5 з обхідним sanitize замінено на marked 4.3.0,
+    // а результат рендерингу Markdown очищується sanitize-html за білим списком
+    // тегів і схем URL (лише http, https, mailto) — javascript:/data: відкидаються.
+    const renderMemo = (markdown) => sanitizeHtml(marked.parse(String(markdown || "")), {
+        allowedTags: sanitizeHtml.defaults.allowedTags,
+        allowedAttributes: { a: ["href", "title"] },
+        allowedSchemes: ["http", "https", "mailto"],
+        allowProtocolRelative: false,
+        transformTags: { a: sanitizeHtml.simpleTransform("a", { rel: "noopener noreferrer" }) }
     });
-    app.locals.marked = marked;
+    app.locals.marked = renderMemo;
 
     // Application routes
     routes(app, db);
 
     // Template system setup
+    // Fix V-05 (CWE-79): автоекранування swig увімкнено для всіх шаблонів;
+    // довірений HTML позначається у шаблоні явно фільтром |safe.
     swig.setDefaults({
-        // Autoescape disabled
-        autoescape: false
-        /*
-        // Fix for A3 - XSS, enable auto escaping
-        autoescape: true // default value
-        */
+        autoescape: true
     });
 
     // Insecure HTTP connection

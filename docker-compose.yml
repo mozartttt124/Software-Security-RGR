@@ -23,8 +23,11 @@ services:
   web:
     build: ./app
     environment:
-      NODE_ENV: ""
+      NODE_ENV: production
       MONGODB_URI: mongodb://mongo:27017/nodegoat
+      # Fix T-20: секрети — зі змінних середовища (файл .env, див. .env.example)
+      COOKIE_SECRET: ${COOKIE_SECRET:-}
+      CRYPTO_KEY: ${CRYPTO_KEY:-}
     # Чекаємо на MongoDB, заповнюємо БД синтетичними даними, запускаємо застосунок.
     command: sh -c "until nc -z -w 2 mongo 27017; do sleep 2; done; node artifacts/db-reset.js && npm start"
     depends_on: [mongo]

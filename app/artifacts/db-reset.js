@@ -7,6 +7,8 @@
 // NODE_ENV=production node artifacts/db-reset.js
 
 const { MongoClient } = require("mongodb");
+// Fix V-09: синтетичні облікові записи засіваються з bcrypt-гешами паролів.
+const bcrypt = require("bcryptjs");
 const { db } = require("../config/config");
 
 const USERS_TO_INSERT = [
@@ -15,8 +17,7 @@ const USERS_TO_INSERT = [
         "userName": "admin",
         "firstName": "Node Goat",
         "lastName": "Admin",
-        "password": "Admin_123",
-        //"password" : "$2a$10$8Zo/1e8KM8QzqOKqbDlYlONBOzukWXrM.IiyzqHRYDXqwB3gzDsba", // Admin_123
+        "password": bcrypt.hashSync("Admin_123", 10),
         "isAdmin": true
     }, {
         "_id": 2,
@@ -24,16 +25,14 @@ const USERS_TO_INSERT = [
         "firstName": "John",
         "lastName": "Doe",
         "benefitStartDate": "2030-01-10",
-        "password": "User1_123"
-        // "password" : "$2a$10$RNFhiNmt2TTpVO9cqZElb.LQM9e1mzDoggEHufLjAnAKImc6FNE86",// User1_123
+        "password": bcrypt.hashSync("User1_123", 10)
     }, {
         "_id": 3,
         "userName": "user2",
         "firstName": "Will",
         "lastName": "Smith",
         "benefitStartDate": "2025-11-30",
-        "password": "User2_123"
-        //"password" : "$2a$10$Tlx2cNv15M0Aia7wyItjsepeA8Y6PyBYaNdQqvpxkIUlcONf1ZHyq", // User2_123
+        "password": bcrypt.hashSync("User2_123", 10)
     }];
 
 const tryDropCollection = (db, name) => {
@@ -60,12 +59,14 @@ const parseResponse = (err, res, comm) => {
 
 
 // Starting here
-MongoClient.connect(db, (err, db) =>  {
+MongoClient.connect(db, { useNewUrlParser: true, useUnifiedTopology: true }, (err, client) =>  {
     if (err) {
         console.log("ERROR: connect");
         console.log(JSON.stringify(err));
         process.exit(1);
     }
+    // Драйвер MongoDB 3.x передає клієнт, а не базу даних (оновлення T-19).
+    const db = client.db();
     console.log("Connected to the database");
 
     const collectionNames = [

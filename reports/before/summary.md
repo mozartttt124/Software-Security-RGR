@@ -9,7 +9,7 @@
 | semgrep | 27 | error: 10, warning: 14, info: 3 |
 | **Разом** | **112** | |
 
-Тріаж: FP: 68, TP: 44
+Тріаж: FP: 66, TP: 46
 
 | Інструмент | Правило / пакет | Файл:рядок | Рівень | CWE | Вердикт |
 |---|---|---|---|---|---|
@@ -54,10 +54,10 @@
 | npm-audit | mongodb@<=3.1.12 | app/package-lock.json:0 | critical |  | FP  |
 | npm-audit | mongodb-core@<=3.1.1 | app/package-lock.json:0 | critical |  | FP  |
 | npm-audit | nconf@<=0.11.3 | app/package-lock.json:0 | critical | CWE-1321 | FP T-19 |
-| npm-audit | optimist@>=0.6.0 | app/package-lock.json:0 | critical |  | FP T-19 |
+| npm-audit | optimist@>=0.6.0 | app/package-lock.json:0 | critical |  | TP T-19(зал.) |
 | npm-audit | proxy-addr@1.1.0 - 2.0.7 | app/package-lock.json:0 | critical | CWE-290,CWE-348,CWE-697 | FP  |
 | npm-audit | set-value@<=2.0.0 | app/package-lock.json:0 | critical | CWE-1321,CWE-843 | FP T-19 |
-| npm-audit | swig@* | app/package-lock.json:0 | critical | CWE-22 | FP  |
+| npm-audit | swig@* | app/package-lock.json:0 | critical | CWE-22 | TP T-19(зал.) |
 | npm-audit | tar@<=8.0.1 | app/package-lock.json:0 | critical | CWE-158,CWE-176,CWE-20,CWE-22,CWE-23,CWE | FP T-19 |
 | npm-audit | underscore@<=1.13.7 | app/package-lock.json:0 | critical | CWE-674,CWE-770,CWE-94 | FP  |
 | npm-audit | union-value@<=1.0.0 || 2.0.0 | app/package-lock.json:0 | critical |  | FP T-19 |
@@ -84,7 +84,7 @@
 | npm-audit | qs@<=6.15.5 | app/package-lock.json:0 | high | CWE-1321,CWE-20,CWE-248,CWE-703 | TP T-19 |
 | npm-audit | semver@2.0.0-alpha - 5.7.1 | app/package-lock.json:0 | high | CWE-1333 | FP  |
 | npm-audit | source-map-resolve@>=0.5.1 | app/package-lock.json:0 | high |  | FP T-19 |
-| npm-audit | uglify-js@<2.6.0 | app/package-lock.json:0 | high | CWE-1333 | FP  |
+| npm-audit | uglify-js@<2.6.0 | app/package-lock.json:0 | high | CWE-1333 | TP T-19(зал.) |
 | npm-audit | y18n@<3.2.2 | app/package-lock.json:0 | high | CWE-1321,CWE-20,CWE-915 | FP T-19 |
 | npm-audit | anymatch@1.2.0 - 2.0.0 | app/package-lock.json:0 | moderate |  | FP T-19 |
 | npm-audit | glob@<=14.0.5 | app/package-lock.json:0 | moderate | CWE-20,CWE-693 | FP T-19 |
@@ -118,7 +118,7 @@
 | semgrep | rgr-hardcoded-session-secret | app/config/env/all.js:5 | warning | CWE-798 | TP T-20 |
 | semgrep | express-cookie-session-default-name | app/server.js:78 | warning | CWE-522 | TP V-08 |
 | semgrep | express-cookie-session-no-domain | app/server.js:78 | warning | CWE-522 | FP  |
-| semgrep | express-cookie-session-no-expires | app/server.js:78 | warning | CWE-522 | TP T-16* |
+| semgrep | express-cookie-session-no-expires | app/server.js:78 | warning | CWE-522 | FP  |
 | semgrep | express-cookie-session-no-httponly | app/server.js:78 | warning | CWE-522 | TP V-08 |
 | semgrep | express-cookie-session-no-path | app/server.js:78 | warning | CWE-522 | FP  |
 | semgrep | express-cookie-session-no-secure | app/server.js:78 | warning | CWE-522 | TP T-13 |

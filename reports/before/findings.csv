@@ -21,7 +21,7 @@ semgrep,rgr-hardcoded-session-secret,app/config/env/all.js,5,warning,CWE-798,TP,
 semgrep,express-check-csurf-middleware-usage,app/server.js,15,info,CWE-352,TP,T-12,semgrep|express-check-csurf-middleware-usage|app/server.js
 semgrep,express-cookie-session-default-name,app/server.js,78,warning,CWE-522,TP,V-08,semgrep|express-cookie-session-default-name|app/server.js
 semgrep,express-cookie-session-no-domain,app/server.js,78,warning,CWE-522,FP,,semgrep|express-cookie-session-no-domain|app/server.js
-semgrep,express-cookie-session-no-expires,app/server.js,78,warning,CWE-522,TP,T-16*,semgrep|express-cookie-session-no-expires|app/server.js
+semgrep,express-cookie-session-no-expires,app/server.js,78,warning,CWE-522,FP,,semgrep|express-cookie-session-no-expires|app/server.js
 semgrep,express-cookie-session-no-httponly,app/server.js,78,warning,CWE-522,TP,V-08,semgrep|express-cookie-session-no-httponly|app/server.js
 semgrep,express-cookie-session-no-path,app/server.js,78,warning,CWE-522,FP,,semgrep|express-cookie-session-no-path|app/server.js
 semgrep,express-cookie-session-no-secure,app/server.js,78,warning,CWE-522,TP,T-13,semgrep|express-cookie-session-no-secure|app/server.js
@@ -88,7 +88,7 @@ npm-audit,ms@<2.0.0,app/package-lock.json,0,moderate,CWE-1333,FP,T-19,npm-audit|
 npm-audit,nconf@<=0.11.3,app/package-lock.json,0,critical,CWE-1321,FP,T-19,npm-audit|nconf@<=0.11.3|app/package-lock.json
 npm-audit,node-pre-gyp@*,app/package-lock.json,0,high,,FP,T-19,npm-audit|node-pre-gyp@*|app/package-lock.json
 npm-audit,on-headers@<1.1.0,app/package-lock.json,0,low,CWE-241,FP,,npm-audit|on-headers@<1.1.0|app/package-lock.json
-npm-audit,optimist@>=0.6.0,app/package-lock.json,0,critical,,FP,T-19,npm-audit|optimist@>=0.6.0|app/package-lock.json
+npm-audit,optimist@>=0.6.0,app/package-lock.json,0,critical,,TP,T-19(зал.),npm-audit|optimist@>=0.6.0|app/package-lock.json
 npm-audit,path-to-regexp@<=0.1.12,app/package-lock.json,0,high,CWE-1333,FP,,npm-audit|path-to-regexp@<=0.1.12|app/package-lock.json
 npm-audit,proxy-addr@1.1.0 - 2.0.7,app/package-lock.json,0,critical,"CWE-290,CWE-348,CWE-697",FP,,npm-audit|proxy-addr@1.1.0 - 2.0.7|app/package-lock.json
 npm-audit,qs@<=6.15.5,app/package-lock.json,0,high,"CWE-1321,CWE-20,CWE-248,CWE-703",TP,T-19,npm-audit|qs@<=6.15.5|app/package-lock.json
@@ -99,9 +99,9 @@ npm-audit,send@<0.19.0,app/package-lock.json,0,low,CWE-79,TP,T-19,npm-audit|send
 npm-audit,serve-static@<=1.16.0,app/package-lock.json,0,low,CWE-79,TP,T-19,npm-audit|serve-static@<=1.16.0|app/package-lock.json
 npm-audit,set-value@<=2.0.0,app/package-lock.json,0,critical,"CWE-1321,CWE-843",FP,T-19,npm-audit|set-value@<=2.0.0|app/package-lock.json
 npm-audit,source-map-resolve@>=0.5.1,app/package-lock.json,0,high,,FP,T-19,npm-audit|source-map-resolve@>=0.5.1|app/package-lock.json
-npm-audit,swig@*,app/package-lock.json,0,critical,CWE-22,FP,,npm-audit|swig@*|app/package-lock.json
+npm-audit,swig@*,app/package-lock.json,0,critical,CWE-22,TP,T-19(зал.),npm-audit|swig@*|app/package-lock.json
 npm-audit,tar@<=8.0.1,app/package-lock.json,0,critical,"CWE-158,CWE-176,CWE-20,CWE-22,CWE-23,CWE",FP,T-19,npm-audit|tar@<=8.0.1|app/package-lock.json
-npm-audit,uglify-js@<2.6.0,app/package-lock.json,0,high,CWE-1333,FP,,npm-audit|uglify-js@<2.6.0|app/package-lock.json
+npm-audit,uglify-js@<2.6.0,app/package-lock.json,0,high,CWE-1333,TP,T-19(зал.),npm-audit|uglify-js@<2.6.0|app/package-lock.json
 npm-audit,underscore@<=1.13.7,app/package-lock.json,0,critical,"CWE-674,CWE-770,CWE-94",FP,,npm-audit|underscore@<=1.13.7|app/package-lock.json
 npm-audit,union-value@<=1.0.0 || 2.0.0,app/package-lock.json,0,critical,,FP,T-19,npm-audit|union-value@<=1.0.0 || 2.0.0|app/package-lock.json
 npm-audit,y18n@<3.2.2,app/package-lock.json,0,high,"CWE-1321,CWE-20,CWE-915",FP,T-19,npm-audit|y18n@<3.2.2|app/package-lock.json

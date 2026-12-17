@@ -1,0 +1,31 @@
+V-09. Паролі у відкритому вигляді та перелічування облікових записів
+Ціль: http://127.0.0.1:4000 (власний ізольований стенд)
+Час: 2026-12-10T15:08:14.724Z
+
+Запит 1:
+POST /login HTTP/1.1
+Host: 127.0.0.1:4000
+Content-Type: application/x-www-form-urlencoded
+
+userName=nosuchuser&password=x
+
+HTTP/1.1 200
+
+Invalid username
+
+Запит 2:
+POST /login HTTP/1.1
+Host: 127.0.0.1:4000
+Content-Type: application/x-www-form-urlencoded
+
+userName=user1&password=wrong
+
+HTTP/1.1 200
+
+Invalid password
+
+Вміст колекції users (db.users.find({}, {userName:1, password:1})):
+  { _id: 1, userName: "admin", password: "Admin_123" }
+  { _id: 2, userName: "user1", password: "User1_123" }
+  { _id: 3, userName: "user2", password: "User2_123" }
+  { _id: 10, userName: "pwmxhoyz0j5516", password: "Rgr_Test_2026x" }

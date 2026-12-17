@@ -123,7 +123,8 @@
 
     <!-- Load environmental scripts such as live reload -->
     {% for script in environmentalScripts %}
-    {{script}}
+    {# сценарії з конфігурації середовища (не з даних користувача) #}
+    {{script|safe}}
     {% endfor %}
 
 </body>

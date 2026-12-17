@@ -1,4 +1,7 @@
-const bcrypt = require("bcrypt-nodejs");
+// Fix V-09 (CWE-256): паролі зберігаються як bcrypt-геш (cost 10).
+// bcrypt-nodejs (застарілий) замінено на підтримуваний bcryptjs.
+const bcrypt = require("bcryptjs");
+const BCRYPT_COST = 10;
 
 /* The UserDAO must be constructed with a connected database object */
 function UserDAO(db) {
@@ -22,12 +25,7 @@ function UserDAO(db) {
             firstName,
             lastName,
             benefitStartDate: this.getRandomFutureDate(),
-            password //received from request param
-            /*
-            // Fix for A2-1 - Broken Auth
-            // Stores password  in a safer way using one way encryption and salt hashing
-            password: bcrypt.hashSync(password, bcrypt.genSaltSync())
-            */
+            password: bcrypt.hashSync(password, BCRYPT_COST)
         };
 
         // Add email if set
@@ -57,14 +55,9 @@ function UserDAO(db) {
     this.validateLogin = (userName, password, callback) => {
 
         // Helper function to compare passwords
-        const comparePassword = (fromDB, fromUser) => {
-            return fromDB === fromUser;
-            /*
-            // Fix for A2-Broken Auth
-            // compares decrypted password stored in this.addUser()
-            return bcrypt.compareSync(fromDB, fromUser);
-            */
-        };
+        const comparePassword = (fromUser, fromDB) =>
+            typeof fromUser === "string" && typeof fromDB === "string" && fromDB.startsWith("$2") &&
+            bcrypt.compareSync(fromUser, fromDB);
 
         // Callback to pass to MongoDB that validates a user document
         const validateUserDoc = (err, user) => {

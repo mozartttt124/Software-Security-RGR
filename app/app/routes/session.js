@@ -22,15 +22,17 @@ function SessionHandler(db) {
         });
     };
 
+    // Fix V-04: неавтентифікований — на сторінку входу; автентифікований без ролі
+    // адміністратора — 403 (а не мовчазне перенаправлення).
     this.isAdminUserMiddleware = (req, res, next) => {
-        if (req.session.userId) {
-            return userDAO.getUserById(req.session.userId, (err, user) => {
-               return user && user.isAdmin ? next() : res.redirect("/login");
-            });
+        if (!req.session.userId) {
+            return res.redirect("/login");
         }
-        console.log("redirecting to login");
-        return res.redirect("/login");
-
+        return userDAO.getUserById(req.session.userId, (err, user) => {
+            if (err) return next(err);
+            if (user && user.isAdmin === true) return next();
+            return res.status(403).send("Forbidden");
+        });
     };
 
     this.isLoggedInMiddleware = (req, res, next) => {
@@ -57,11 +59,11 @@ function SessionHandler(db) {
         } = req.body;
         userDAO.validateLogin(userName, password, (err, user) => {
             const errorMessage = "Invalid username and/or password";
-            const invalidUserNameErrorMessage = "Invalid username";
-            const invalidPasswordErrorMessage = "Invalid password";
             if (err) {
                 if (err.noSuchUser) {
-                    console.log("Error: attempt to login with invalid user: ", userName);
+                    // Fix T-17 (CWE-117): керівні символи нейтралізуються перед записом у журнал.
+                    console.log("Error: attempt to login with invalid user: %s",
+                        String(userName).replace(/[\r\n\u2028\u2029]/g, "_"));
 
                     // Fix for A1 - 3 Log Injection - encode/sanitize input for CRLF Injection
                     // that could result in log forging:
@@ -82,18 +84,16 @@ function SessionHandler(db) {
                     return res.render("login", {
                         userName: userName,
                         password: "",
-                        loginError: invalidUserNameErrorMessage,
-                        //Fix for A2-2 Broken Auth - Uses identical error for both username, password error
-                        // loginError: errorMessage
+                        // Fix V-09 (CWE-204): однакове повідомлення для обох випадків
+                        loginError: errorMessage,
                         environmentalScripts
                     });
                 } else if (err.invalidPassword) {
                     return res.render("login", {
                         userName: userName,
                         password: "",
-                        loginError: invalidPasswordErrorMessage,
-                        //Fix for A2-2 Broken Auth - Uses identical error for both username, password error
-                        // loginError: errorMessage
+                        // Fix V-09 (CWE-204): однакове повідомлення для обох випадків
+                        loginError: errorMessage,
                         environmentalScripts
                     });
                 } else {
@@ -113,8 +113,13 @@ function SessionHandler(db) {
             // by wrapping the below code as a function callback for the method req.session.regenerate()
             // i.e:
             // `req.session.regenerate(() => {})`
-            req.session.userId = user._id;
-            return res.redirect(user.isAdmin ? "/benefits" : "/dashboard");
+            // Fix V-08 (CWE-384): після успішного входу створюється нова сесія,
+            // тож ідентифікатор, відомий до входу, стає недійсним.
+            return req.session.regenerate((regenErr) => {
+                if (regenErr) return next(regenErr);
+                req.session.userId = user._id;
+                return res.redirect(user.isAdmin ? "/benefits" : "/dashboard");
+            });
         });
     };
 
@@ -141,7 +146,8 @@ function SessionHandler(db) {
         const FNAME_RE = /^.{1,100}$/;
         const LNAME_RE = /^.{1,100}$/;
         const EMAIL_RE = /^[\S]+@[\S]+\.[\S]+$/;
-        const PASS_RE = /^.{1,20}$/;
+        // Fix V-09/T-21: щонайменше 8 символів, цифра, мала й велика літери.
+        const PASS_RE = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,64}$/;
         /*
         //Fix for A2-2 - Broken Authentication -  requires stronger password
         //(at least 8 characters with numbers and both lowercase and uppercase letters.)
@@ -169,7 +175,7 @@ function SessionHandler(db) {
             return false;
         }
         if (!PASS_RE.test(password)) {
-            errors.passwordError = "Password must be 8 to 18 characters" +
+            errors.passwordError = "Password must be 8 to 64 characters" +
                 " including numbers, lowercase and uppercase letters.";
             return false;
         }

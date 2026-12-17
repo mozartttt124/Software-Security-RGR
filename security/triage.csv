@@ -16,7 +16,7 @@ semgrep|express-cookie-session-no-httponly|app/server.js,TP,V-08,cookie connect.
 njsscan|cookie_session_no_samesite|app/server.js,TP,V-08,"немає SameSite — cookie надсилається в міжсайтових POST (CSRF, T-12)"
 semgrep|express-cookie-session-default-name|app/server.js,TP,V-08,"стандартна назва connect.sid розкриває технологію; низький ризик, виправлено разом із V-08"
 njsscan|cookie_session_default|app/server.js,TP,V-08,"те саме, що express-cookie-session-default-name"
-semgrep|express-cookie-session-no-expires|app/server.js,TP,T-16*,"сесія без maxAge живе до закриття браузера; низький ризик, виправлено разом із V-08 (maxAge 30 хв)"
+semgrep|express-cookie-session-no-expires|app/server.js,FP,,maxAge (30 хв) задано у cookie.maxAge; правило не розпізнає maxAge замість expires
 njsscan|cookie_session_no_maxage|app/server.js,TP,T-16*,те саме
 semgrep|express-cookie-session-no-secure|app/server.js,TP,T-13,"немає Secure; на стенді HTTP-only за задумом, ризик передано TLS-термінації (план, розд. 5)"
 njsscan|cookie_session_no_secure|app/server.js,TP,T-13,те саме
@@ -76,7 +76,7 @@ npm-audit|ms@<2.0.0|app/package-lock.json,FP,T-19,helmet у базовій лі�
 npm-audit|nconf@<=0.11.3|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
 npm-audit|node-pre-gyp@*|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
 npm-audit|on-headers@<1.1.0|app/package-lock.json,FP,,те саме
-npm-audit|optimist@>=0.6.0|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+npm-audit|optimist@>=0.6.0|app/package-lock.json,TP,T-19(зал.),транзитивно через swig; усувається заміною swig
 npm-audit|path-to-regexp@<=0.1.12|app/package-lock.json,FP,,"маршрути не містять шаблону з двома параметрами в одному сегменті, ReDoS недосяжний"
 npm-audit|proxy-addr@1.1.0 - 2.0.7|app/package-lock.json,FP,,"trust proxy не ввімкнено, proxy-addr не впливає на рішення"
 npm-audit|qs@<=6.15.5|app/package-lock.json,TP,T-19,qs розбирає req.query у кожному запиті — досяжний
@@ -87,9 +87,20 @@ npm-audit|send@<0.19.0|app/package-lock.json,TP,T-19,express.static віддає
 npm-audit|serve-static@<=1.16.0|app/package-lock.json,TP,T-19,express.static використовується — досяжний (низький)
 npm-audit|set-value@<=2.0.0|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
 npm-audit|source-map-resolve@>=0.5.1|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
-npm-audit|swig@*|app/package-lock.json,FP,,читання файлу потребує шаблону під контролем зловмисника; шаблони — статичні файли застосунку
+npm-audit|swig@*|app/package-lock.json,TP,T-19(зал.),"шаблонізатор swig не підтримується; специфічне читання файлу потребує шаблону під контролем зловмисника (тут шаблони статичні), але сам застарілий пакет — залишковий ризик; заміна на eta/nunjucks у плані (розд. 5)"
 npm-audit|tar@<=8.0.1|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
-npm-audit|uglify-js@<2.6.0|app/package-lock.json,FP,,використовується swig лише під час компіляції статичних шаблонів
+npm-audit|uglify-js@<2.6.0|app/package-lock.json,TP,T-19(зал.),транзитивно через swig (компіляція шаблонів); усувається заміною swig
 npm-audit|underscore@<=1.13.7|app/package-lock.json,FP,,_.template у коді не викликається; бібліотека лише імпортується в config.js
 npm-audit|union-value@<=1.0.0 || 2.0.0|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
 npm-audit|y18n@<3.2.2|app/package-lock.json,FP,T-19,"вразлива версія присутня, але пакет forever не використовується під час роботи (запуск — node server.js); залежність видалено"
+semgrep|rgr-hardcoded-session-secret|app/config/config.js,FP,,"спрацьовує на масці ""***"", якою в журналі замінено секрет (T-20 виправлено) — не реальний секрет"
+semgrep|html-in-template-string|app/app/routes/research.js,FP,,"вивід уже проходить escapeHtml() перед вставкою у <pre>; це загальне зауваження, а не XSS"
+njsscan|squirrelly_template|app/app/views/memos.html,FP,,HTML нотаток очищено sanitize-html на сервері (V-06)
+gitleaks|generic-api-key|tests/security/lib.mjs,FP,,"синтетичний приклад ключа ZAP у коментарі тесту, не справжній секрет"
+gitleaks|generic-api-key|tests/security/v09_credentials.test.mjs,FP,,"рядок bcrypt-патерну в тесті, не секрет"
+njsscan|squirrelly_template|app/app/views/layout.html,FP,,"{{script|safe}} стосується сценаріїв із конфігурації середовища, не даних користувача"
+njsscan|squirrelly_template|app/app/views/login.html,FP,,|safe лише для environmentalScripts; інше екранується автоматично
+njsscan|squirrelly_template|app/app/views/signup.html,FP,,те саме
+njsscan|squirrelly_template|app/app/views/tutorial/layout.html,FP,,те саме
+npm-audit|minimist@<=0.2.3|app/package-lock.json,TP,T-19(зал.),"транзитивна залежність swig→optimist→minimist; усувається лише заміною swig (план, розд. 5)"
+npm-audit|mongodb@>=3.3.3 <7.8.0|app/package-lock.json,FP,,вразливість перевірки SRV стосується схеми mongodb+srv; стенд використовує прямий mongodb:// до довіреної БД

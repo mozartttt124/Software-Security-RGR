@@ -1,0 +1,77 @@
+# Конвеєр контролю захищеності NodeGoat (РГР, варіант 5).
+# Три незалежні стадії (SAST, SCA, секрети) + quality gate: «блокувати за наявності секрету в діффі».
+name: security
+
+on:
+  push:
+    branches: [ main, fixes ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Встановити інструменти
+        run: pip install semgrep==1.* njsscan==0.4.*
+      - name: Semgrep (публічні + власні правила)
+        run: |
+          git clone -q https://github.com/semgrep/semgrep-rules .tools/semgrep-rules
+          mkdir -p reports/current
+          semgrep --metrics=off -q \
+            --config .tools/semgrep-rules/javascript \
+            --config security/semgrep/rgr-custom-rules.yml \
+            --exclude node_modules --exclude 'app/app/assets/vendor' --exclude 'app/test' \
+            --json --output reports/current/semgrep.json app || true
+      - name: njsscan
+        run: njsscan --json -o reports/current/njsscan.json app/server.js app/app/routes app/app/data app/config app/app/views || true
+      - name: Quality gate (SAST)
+        run: python3 security/gate.py reports/current
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sast-reports, path: reports/current }
+
+  sca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: npm audit + SBOM (CycloneDX)
+        working-directory: app
+        run: |
+          mkdir -p ../reports/current
+          npm ci --omit=dev
+          npm audit --omit=dev --json > ../reports/current/npm-audit.json || true
+          npx --yes @cyclonedx/cyclonedx-npm@1.19.3 --omit dev \
+            --output-format JSON --output-file ../reports/current/sbom.cdx.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sca-reports, path: reports/current }
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: gitleaks (дерево + діфф + історія)
+        run: |
+          mkdir -p reports/current
+          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:latest \
+            detect --source . --no-git --redact --config security/gitleaks.toml \
+            --report-format json --report-path reports/current/gitleaks-files.json --exit-code 0
+          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:latest \
+            detect --source . --redact --config security/gitleaks.toml \
+            --report-format json --report-path reports/current/gitleaks-diff.json --exit-code 0 \
+            --log-opts "-1 HEAD"
+      - name: Quality gate (секрет у діффі)
+        run: python3 security/gate.py reports/current
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: secrets-reports, path: reports/current }
